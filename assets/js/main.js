@@ -188,7 +188,12 @@
     raiz.dataset.doacoes = 'abertas';
     $$('[data-aberto]').forEach(x => { x.hidden = false; });
     $$('[data-fechado]').forEach(x => { x.hidden = true; });
-    $$('[data-doar]').forEach(a => { a.href = c.link; a.textContent = 'Doar agora'; });
+    $$('[data-doar]').forEach(a => {
+      const curto = $('.curto', a);  // rótulo do topo em telas estreitas
+      a.href = c.link;
+      ($('.largo', a) || a).textContent = 'Doar agora';
+      if (curto) curto.textContent = 'Doar';
+    });
     const texto = `Matheus Nunes Barbosa, de Rio Preto, está preso na Malásia e precisa de um advogado. A meta da vaquinha é ${metaTexto}. Entenda o caso e veja como ajudar: ${location.href.split('#')[0]}`;
     $$('[data-zap]').forEach(a => { a.href = `https://wa.me/?text=${encodeURIComponent(texto)}`; });
 
@@ -226,15 +231,14 @@
   document.addEventListener('click', e => { const a = e.target.closest('sup a'); if (a) requestAnimationFrame(() => abrirFonte(a.hash)); });
   abrirFonte(location.hash);
 
-  // ---------- aparência ----------
+  // ---------- interruptor de luz, no topo ----------
   const botao = $('#aparencia');
-  const nomear = () => { botao.textContent = raiz.dataset.tema === 'escuro' ? 'Usar fundo claro' : 'Usar fundo escuro'; };
-  botao.hidden = false;
-  nomear();
+  const marcar = () => botao.setAttribute('aria-checked', raiz.dataset.tema === 'escuro');
+  marcar();
   botao.addEventListener('click', () => {
     const escuro = raiz.dataset.tema !== 'escuro';
     if (escuro) raiz.dataset.tema = 'escuro'; else delete raiz.dataset.tema;
     try { localStorage.setItem('por-matheus-tema', escuro ? 'escuro' : 'claro'); } catch { /* navegação privada */ }
-    nomear();
+    marcar();
   });
 }
