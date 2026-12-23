@@ -95,34 +95,106 @@
     }));
   }
 
+  // ---------- placar das doações: total, barra, apoiadores e contas ----------
+  const metaTexto = $('tfoot [data-meta]').textContent;
+  const inteiro = v => real(Math.floor(v));
+  const barra = $('#barra'), calmo = matchMedia('(prefers-reduced-motion:reduce)');
+  let soma = 0, quadro;
+
+  const escreverTotal = v => {
+    $('#valor-nome').textContent = 'Arrecadado';
+    $('#valor').textContent = inteiro(v);
+    $('#valor-nota').textContent = `de ${metaTexto}`;
+  };
+  const mostrar = (total, apoiadores, animar) => {
+    const antes = soma, pct = meta ? total / meta * 100 : 0;
+    soma = total;
+    $('i', barra).style.width = `${Math.min(100, pct)}%`;
+    barra.setAttribute('aria-valuenow', Math.min(100, Math.floor(pct)));
+    barra.setAttribute('aria-valuetext', `${inteiro(total)} de ${metaTexto}`);
+    // antes da primeira doação, o número grande é a meta; depois, o total arrecadado
+    if (total > 0) {
+      $('#placar-pct').textContent = pct < 1 ? 'menos de 1% da meta' : `${Math.floor(pct)}% da meta`;
+      $('#placar-resto').textContent = total < meta ? `Faltam ${real(Math.ceil(meta - total))}` : 'Meta alcançada';
+      cancelAnimationFrame(quadro);
+      if (animar && antes > 0 && !calmo.matches) {
+        const inicio = performance.now();
+        const passo = t => {
+          const k = Math.min(1, (t - inicio) / 900);
+          escreverTotal(antes + (total - antes) * (1 - (1 - k) ** 3));
+          if (k < 1) quadro = requestAnimationFrame(passo);
+        };
+        quadro = requestAnimationFrame(passo);
+      } else escreverTotal(total);
+    }
+    if (apoiadores > 0) {
+      $('#apoiadores').hidden = false;
+      $('#apoiadores dd').textContent = Number(apoiadores).toLocaleString('pt-BR');
+    }
+    contas();
+  };
+  const contas = () => {
+    if (!(soma > 0)) return;
+    $('#contas').hidden = false;
+    $('#contas-data').textContent = c.atualizado ? `Gastos atualizados em ${c.atualizado}.` : '';
+    const gastos = Array.isArray(c.gastos) ? c.gastos : [];
+    const linha = (nome, nota, valor) => {
+      const tr = document.createElement('tr');
+      const th = el('th', nome, { scope: 'row' });
+      if (nota) th.append(el('small', nota));
+      tr.append(th, el('td', real(valor)));
+      return tr;
+    };
+    $('#contas tbody').replaceChildren(
+      linha('Arrecadado', '', soma),
+      ...gastos.map(g => linha(g[1], g[0], -g[2])),
+      linha('Saldo', 'antes das taxas da plataforma', soma - gastos.reduce((s, g) => s + Number(g[2]), 0)),
+    );
+  };
+
+  // lê o total da vaquinha a cada minuto e diz de quando ele é; se a leitura falhar, fica o último valor
+  const acompanhar = endereco => {
+    const vivo = $('#ao-vivo');
+    let lido = 0, proxima;
+    const idade = () => {
+      if (!lido) return;
+      const min = Math.max(0, Math.floor((Date.now() - lido) / 6e4)), h = Math.floor(min / 60);
+      vivo.hidden = false;
+      vivo.textContent = min < 1 ? 'Atualizado agora' : min < 60 ? `Atualizado há ${min} min` : h < 48 ? `Atualizado há ${h} h` : `Atualizado há ${Math.floor(h / 24)} dias`;
+    };
+    const ler = async () => {
+      clearTimeout(proxima);
+      if (document.hidden) return;
+      try {
+        const r = await fetch(endereco, { cache: 'no-cache' });
+        const d = r.ok ? await r.json() : {};
+        const em = Date.parse(d.em), total = d.arrecadado;
+        if (em > lido && Number.isFinite(total) && total >= 0) {
+          const primeira = !lido;
+          lido = em;
+          mostrar(total, d.apoiadores, !primeira);
+        }
+      } catch { /* sem conexão: tenta de novo no próximo minuto */ }
+      idade();
+      clearTimeout(proxima);
+      proxima = setTimeout(ler, 6e4);
+    };
+    document.addEventListener('visibilitychange', ler);
+    ler();
+  };
+
   // ---------- modo aberto: só com um endereço seguro em dados.js ----------
   if (/^https:\/\/\S+$/.test(c.link || '')) {
     raiz.dataset.doacoes = 'abertas';
     $$('[data-aberto]').forEach(x => { x.hidden = false; });
     $$('[data-fechado]').forEach(x => { x.hidden = true; });
     $$('[data-doar]').forEach(a => { a.href = c.link; a.textContent = 'Doar agora'; });
-    const texto = `Matheus Nunes Barbosa, de Rio Preto, está preso na Malásia e precisa de um advogado. A meta da vaquinha é ${$('[data-meta]').textContent}. Entenda o caso e veja como ajudar: ${location.href.split('#')[0]}`;
+    const texto = `Matheus Nunes Barbosa, de Rio Preto, está preso na Malásia e precisa de um advogado. A meta da vaquinha é ${metaTexto}. Entenda o caso e veja como ajudar: ${location.href.split('#')[0]}`;
     $$('[data-zap]').forEach(a => { a.href = `https://wa.me/?text=${encodeURIComponent(texto)}`; });
 
-    // a barra só aparece depois da primeira doação; antes, o cartão mostra a meta
-    const soma = Number(c.arrecadado) || 0;
-    if (soma > 0) {
-      $('#valor-nome').textContent = 'Arrecadado';
-      $('#valor').textContent = real(soma);
-      $('#valor-nota').textContent = meta ? `de ${$('[data-meta]:not(#valor)').textContent}` : '';
-    }
-    if (soma > 0 && meta) {
-      const pct = Math.min(100, Math.round(soma / meta * 100));
-      const barra = $('#barra');
-      barra.hidden = false;
-      barra.setAttribute('aria-valuenow', pct);
-      barra.setAttribute('aria-valuetext', `${real(soma)} de ${real(meta)}`);
-      $('i', barra).style.width = `${pct}%`;
-    }
-    if (c.apoiadores > 0) {
-      $('#apoiadores').hidden = false;
-      $('#apoiadores dd').textContent = Number(c.apoiadores).toLocaleString('pt-BR');
-    }
+    mostrar(Number(c.arrecadado) || 0, c.apoiadores);
+    if (/^https:\/\/\S+$/.test(c.placar || '')) acompanhar(c.placar);
+
     if (c.pix) {
       const pix = $('#pix'), copiar = $('button', pix);
       pix.hidden = false;
@@ -133,26 +205,6 @@
         catch { getSelection().selectAllChildren($('b', pix)); copiar.textContent = 'Chave selecionada, copie'; }
         setTimeout(() => { copiar.textContent = 'Copiar chave'; }, 4000);
       });
-    }
-
-
-    if (soma > 0) {
-      $('#contas').hidden = false;
-      $('#contas-data').textContent = c.atualizado ? `Atualizado em ${c.atualizado}.` : '';
-      const gastos = Array.isArray(c.gastos) ? c.gastos : [];
-      const total = gastos.reduce((s, g) => s + Number(g[2]), 0);
-      const linha = (nome, nota, valor) => {
-        const tr = document.createElement('tr');
-        const th = el('th', nome, { scope: 'row' });
-        if (nota) th.append(el('small', nota));
-        tr.append(th, el('td', real(valor)));
-        return tr;
-      };
-      $('#contas tbody').append(
-        linha('Arrecadado', '', c.arrecadado),
-        ...gastos.map(g => linha(g[1], g[0], -g[2])),
-        linha('Em conta', '', c.arrecadado - total),
-      );
     }
   }
 

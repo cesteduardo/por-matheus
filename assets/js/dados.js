@@ -22,6 +22,10 @@ window.CAMPANHA = {
   // Com a lista vazia, a página não mostra espaço nenhum.
   fotos: [],
 
+  // Placar ao vivo: endereço do total lido da Vakinha (ver "Placar ao vivo" no README). Vazio, valem os números digitados abaixo.
+  // Exemplo: "https://raw.githubusercontent.com/cesteduardo/por-matheus/placar/doacoes.json"
+  placar: "",
+
   // Notícias do caso, da mais nova para a mais antiga. A seção só aparece quando houver alguma.
   // Exemplo: atualizacoes: [["5 de janeiro", "A família contratou a defesa."]]
   atualizacoes: [],
@@ -29,6 +33,7 @@ window.CAMPANHA = {
   // Prestação de contas. Alimenta a barra de arrecadação e a tabela de gastos, com as doações abertas.
   // Exemplo: arrecadado: 8450, atualizado: "3 de janeiro de 2027",
   //          gastos: [["2 de janeiro", "Honorários, primeira parcela", 5000]]
+  // Com o placar ao vivo ligado, "arrecadado" e "apoiadores" vêm sozinhos da vaquinha; aqui ficam só os gastos.
   arrecadado: 0,
   apoiadores: 0,
   atualizado: "",

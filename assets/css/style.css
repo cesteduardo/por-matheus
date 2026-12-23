@@ -92,14 +92,16 @@ h1 > span{font-weight:300;color:var(--tinta-3)}
 
 .lado{grid-area:lado;scroll-margin-top:108px}
 .apoio{position:sticky;top:100px;padding:28px 26px 24px;border-radius:var(--raio);background:var(--leve);box-shadow:var(--contorno),var(--sombra);font-size:15px;line-height:1.5}
-.barra{height:8px;margin-bottom:22px;border-radius:9px;background:var(--fio);overflow:hidden}
-.barra i{display:block;height:100%;border-radius:9px;background:var(--ocre)}
-.valor b{display:block;margin:2px 0 8px;font-size:46px;line-height:1.05;letter-spacing:-.055em}
+.barra{height:12px;margin-top:20px;border-radius:9px;background:var(--fio);box-shadow:inset 0 0 0 1px rgb(86 106 138/.22);overflow:hidden}
+.barra i{display:block;width:0;height:100%;border-radius:9px;background:var(--ocre);transition:width .9s cubic-bezier(.22,.8,.24,1)}
+.placar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:10px;font-feature-settings:"tnum"}
+#ao-vivo{margin-top:4px;font-size:14px;color:var(--tinta-3)}
+.valor b{font-feature-settings:"tnum";display:block;margin:2px 0 8px;font-size:46px;line-height:1.05;letter-spacing:-.055em}
 .fatos{margin:20px 0;border-block:1px solid var(--fio)}
 .fatos div{display:flex;justify-content:space-between;gap:16px;padding:12px 0}
 .fatos div+div{border-top:1px solid var(--fio)}
 .fatos dt{font-weight:400;color:var(--tinta-2)}
-.fatos dd{text-align:right;font-weight:600;color:var(--tinta)}
+.fatos dd{text-align:right;white-space:nowrap;font-weight:600;color:var(--tinta)}
 .fatos dd span{display:block;font-weight:500;color:var(--vinho)}
 .espera{margin-bottom:16px}
 .espera b{display:block}
@@ -214,5 +216,5 @@ footer > p{margin-top:22px}
 @media (max-width:349px){.cidade .ponto::before{display:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ilha{background:var(--fundo)!important}figcaption{background:#fff!important}}
 @media (prefers-reduced-transparency:reduce){.ilha{background:var(--fundo)!important}.cidade figcaption{background:#fff}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cidade time i{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cidade time i{display:none}.barra i{transition:none}}
 @media print{.ilha,.cidade,.botao,.base button{display:none!important}.pagina{display:block}.familia{color:#000}}

@@ -42,8 +42,10 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
 </section>
 
 <aside class="lado" id="ajudar" aria-label="Meta e doação"><div class="apoio">
-  <div class="barra" id="barra" hidden role="progressbar" aria-label="Arrecadação" aria-valuemin="0" aria-valuemax="100"><i></i></div>
   <p class="valor"><span id="valor-nome">Meta da campanha</span> <b id="valor" data-meta>R$ 60 mil</b> <span id="valor-nota">para a defesa, a viagem de um familiar e a volta ao Brasil</span></p>
+  <div class="barra" id="barra" role="progressbar" aria-label="Arrecadação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="R$ 0 de R$ 60 mil"><i></i></div>
+  <p class="placar"><b id="placar-pct">R$ 0 arrecadados</b> <span id="placar-resto">0%</span></p>
+  <p class="ponto verde" id="ao-vivo" hidden></p>
   <dl class="fatos">
     <div><dt>Preso desde</dt><dd>4 de dezembro</dd></div>
     <div><dt>Audiência prevista</dt><dd>21 de janeiro <span id="contagem">de 2027</span></dd></div>

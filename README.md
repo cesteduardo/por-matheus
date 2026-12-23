@@ -12,6 +12,18 @@ Página da campanha para ajudar a família de Matheus Nunes Barbosa a pagar a de
 
 Site estático, sem etapa de montagem: basta abrir `index.html`.
 
+## Placar ao vivo
+
+A página mostra o total, a barra e os apoiadores. Sem o placar ligado, valem os números digitados em `dados.js`.
+
+Para ligar, com a vaquinha já criada na Vakinha e o repositório público:
+
+1. Em `assets/js/dados.js`, preencher `link` com o endereço da vaquinha e `placar` com `https://raw.githubusercontent.com/cesteduardo/por-matheus/placar/doacoes.json`.
+2. Em `.github/workflows/placar.yml`, tirar o `#` das duas linhas de `schedule`.
+3. Na aba Actions, rodar "Placar das doações" uma vez.
+
+O GitHub lê a página pública da vaquinha mais ou menos a cada 5 minutos, e o site busca o resultado a cada minuto. Entre a doação e a barra, conte de 5 a 15 minutos. A página sempre diz há quanto tempo o total foi lido.
+
 ## Antes de divulgar
 
 1. Ter a autorização da família e o aval do advogado.
