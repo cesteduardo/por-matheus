@@ -16,7 +16,7 @@ Site estático, sem etapa de montagem: basta abrir `index.html`.
 
 1. Ter a autorização da família e o aval do advogado.
 2. Em `index.html`, apagar a linha `noindex`, que impede o Google de listar a página.
-3. Em `index.html`, trocar `og:image` pelo endereço completo da imagem, para o WhatsApp mostrar a prévia.
+3. Se o site sair do GitHub Pages para um domínio próprio, trocar `og:url` e `og:image` em `index.html`.
 
 ## Créditos
 
