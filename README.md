@@ -32,5 +32,5 @@ O GitHub lê a página pública da vaquinha mais ou menos a cada 5 minutos, e o 
 
 ## Créditos
 
-- Foto: [Kuala Lumpur scenery at dawn 05](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_scenery_at_dawn_05.jpg), de EmpAhmadK, no Wikimedia Commons, recortada, clareada e tingida de azul, sob licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Foto: [Kuala Lumpur Courts Complex in April 2020 01](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Courts_Complex_in_April_2020_01.jpg), de Renek78, no Wikimedia Commons, recortada, escurecida e tingida de azul, sob licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Fonte: [Inter](https://github.com/rsms/inter), sob licença SIL Open Font License 1.1.

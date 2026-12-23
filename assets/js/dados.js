@@ -12,7 +12,7 @@ window.CAMPANHA = {
   meta: 60000,
 
   // Foto principal, só dele, de um dia comum, na horizontal e com 1500 px ou mais. Quando preenchida, abre a página,
-  // e a foto de Kuala Lumpur desce sozinha para "O caso".
+  // e a foto do tribunal desce sozinha para "O caso".
   // "foco" é o ponto que nunca pode ser cortado, em porcentagem: horizontal e vertical.
   // Exemplo: { arquivo: "assets/img/matheus.jpg", descricao: "Matheus sorrindo na calçada de casa", legenda: "Rio Preto, 2025", foco: "50% 30%" }
   retrato: null,
