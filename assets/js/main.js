@@ -189,7 +189,7 @@
     $$('[data-aberto]').forEach(x => { x.hidden = false; });
     $$('[data-fechado]').forEach(x => { x.hidden = true; });
     $$('[data-doar]').forEach(a => { a.href = c.link; });
-    const texto = `Matheus Nunes Barbosa, de Rio Preto, está preso na Malásia e precisa de um advogado. A meta da vaquinha é ${metaTexto}. Entenda o caso e veja como ajudar: ${location.href.split('#')[0]}`;
+    const texto = `Matheus Nunes Barbosa, de Rio Preto, foi vítima de tráfico de pessoas e está preso na Malásia. Ele precisa de um advogado. A meta da vaquinha é ${metaTexto}. Entenda o caso e veja como ajudar: ${location.href.split('#')[0]}`;
     $$('[data-zap]').forEach(a => { a.href = `https://wa.me/?text=${encodeURIComponent(texto)}`; });
 
     mostrar(Number(c.arrecadado) || 0, c.apoiadores);
@@ -202,7 +202,7 @@
       copiar.setAttribute('aria-live', 'polite');
       copiar.addEventListener('click', async () => {
         try { await navigator.clipboard.writeText(c.pix); copiar.textContent = 'Chave copiada'; }
-        catch { getSelection().selectAllChildren($('b', pix)); copiar.textContent = 'Chave selecionada, copie'; }
+        catch { getSelection().selectAllChildren($('b', pix)); copiar.textContent = 'Chave selecionada: copie'; }
         setTimeout(() => { copiar.textContent = 'Copiar chave'; }, 4000);
       });
     }
