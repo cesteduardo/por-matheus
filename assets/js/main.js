@@ -188,12 +188,7 @@
     raiz.dataset.doacoes = 'abertas';
     $$('[data-aberto]').forEach(x => { x.hidden = false; });
     $$('[data-fechado]').forEach(x => { x.hidden = true; });
-    $$('[data-doar]').forEach(a => {
-      const curto = $('.curto', a);  // rótulo do topo em telas estreitas
-      a.href = c.link;
-      ($('.largo', a) || a).textContent = 'Doar agora';
-      if (curto) curto.textContent = 'Doar';
-    });
+    $$('[data-doar]').forEach(a => { a.href = c.link; });
     const texto = `Matheus Nunes Barbosa, de Rio Preto, está preso na Malásia e precisa de um advogado. A meta da vaquinha é ${metaTexto}. Entenda o caso e veja como ajudar: ${location.href.split('#')[0]}`;
     $$('[data-zap]').forEach(a => { a.href = `https://wa.me/?text=${encodeURIComponent(texto)}`; });
 

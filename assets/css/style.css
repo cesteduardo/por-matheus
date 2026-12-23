@@ -44,7 +44,7 @@
   --vidro:rgb(22 34 57/.8);
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:108px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:108px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{background:var(--fundo);color:var(--tinta-2);font:400 17px/1.62 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -55,6 +55,10 @@ h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
 small{font-size:14px;line-height:1.45;color:var(--tinta-3)}
 [hidden]{display:none!important}
+/* toque: sem o quadrado azul do navegador; o item só esmaece enquanto o dedo está nele */
+a,button,summary{touch-action:manipulation}
+button,summary,.botao,.ilha a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+a:active,button:active,summary:active{opacity:.6}
 :focus-visible{outline:2px solid var(--tinta);outline-offset:3px;border-radius:10px}
 .vinho{--cor:var(--vinho);--cor-leve:var(--vinho-leve)}
 .verde{--cor:var(--verde);--cor-leve:var(--verde-leve)}
@@ -74,11 +78,17 @@ nav a{padding:13px 15px;border-radius:99px}
 nav a:hover{color:var(--tinta)}
 nav a[aria-current]{color:var(--tinta);background:rgb(86 106 138/.15)}
 .menu,.curto{display:none}
-.luz{flex:none;display:grid;place-items:center;width:48px;height:48px;margin-right:-6px;border-radius:50%;color:var(--tinta);box-shadow:var(--contorno)}
-.luz:hover{background:rgb(86 106 138/.15)}
-.luz svg,.menu summary svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sol,[data-tema="escuro"] .lua{display:none}
-[data-tema="escuro"] .sol{display:block}
+.menu summary svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+/* interruptor: sol à esquerda, lua à direita, e a bola sob o que está aceso */
+.luz{flex:none;display:grid;place-items:center;height:48px;border-radius:99px}
+.luz span{position:relative;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgb(86 106 138/.16);box-shadow:var(--contorno)}
+.luz span::before{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(11 37 80/.3);transition:translate .28s cubic-bezier(.3,.9,.3,1)}
+.luz svg{position:relative;width:26px;height:26px;padding:5px;fill:none;stroke:var(--tinta-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.luz .sol{stroke:#12284a}
+[data-tema="escuro"] .luz span::before{translate:28px 0}
+[data-tema="escuro"] .luz .sol{stroke:var(--tinta-3)}
+[data-tema="escuro"] .luz .lua{stroke:#12284a}
+.luz:hover span{background:rgb(86 106 138/.26)}
 .botao{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:99px;background:var(--botao);color:var(--sobre-botao);font-weight:600;line-height:1.2;text-align:center;text-decoration:none}
 .botao:hover{filter:brightness(1.18)}
 .ilha .botao{min-height:48px;padding:0 20px;font-size:15px;white-space:nowrap}
@@ -196,7 +206,7 @@ footer > p{margin-top:22px}
   :root{--raio:26px}
   .ilha{width:calc(100% - 20px);top:10px;margin-top:10px;padding-left:18px;min-height:62px;gap:6px}
   .ilha .botao{padding:0 13px;min-height:44px}
-  .luz{width:44px;height:44px;margin:0 0 0 auto;box-shadow:none}
+  .luz{height:44px;margin-left:auto}
   nav{display:none}
   .menu{display:block}
   .menu summary{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:var(--tinta)}
@@ -219,10 +229,10 @@ footer > p{margin-top:22px}
   .linhas{grid-template-columns:minmax(0,1fr);gap:18px}
   .fontes ol{columns:1}
 }
-@media (max-width:374px){.ilha{gap:4px}.marca{font-size:17px}.largo{display:none}.curto{display:inline}}
+@media (max-width:389px){.ilha{gap:4px}.marca{font-size:17px}.largo{display:none}.curto{display:inline}}
 @media (max-width:389px){.cidade b{font-size:12.5px;white-space:nowrap}.cidade figcaption{gap:12px;padding-inline:14px}.cidade .ponto::before{margin-right:6px}}
 @media (max-width:349px){.cidade .ponto::before{display:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ilha{background:var(--fundo)!important}figcaption{background:#fff!important}}
 @media (prefers-reduced-transparency:reduce){.ilha{background:var(--fundo)!important}.cidade figcaption{background:#fff}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cidade time i{display:none}.barra i{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cidade time i{display:none}.barra i,.luz span::before{transition:none}}
 @media print{.ilha,.cidade,.botao{display:none!important}.pagina{display:block}.familia{color:#000}}
