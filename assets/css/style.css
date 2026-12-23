@@ -119,6 +119,7 @@ figure{position:relative;overflow:hidden;border-radius:var(--raio)}
 .cidade b{display:block;color:inherit;font-weight:500}
 .cidade time span{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.04em;font-feature-settings:"tnum"}
 .cidade small{margin-left:4px;color:#2f4263}
+.cidade time i{font-style:normal;font-weight:500;font-feature-settings:"tnum";color:#2f4263}
 #lugar .cidade{margin-top:14px}
 
 /* seções */
@@ -197,7 +198,7 @@ footer > p{margin-top:22px}
   .cidade img{object-position:44% 50%}
   .cidade figcaption{right:12px;justify-content:space-between;padding-inline:18px}
   .cidade b{font-size:13.5px}
-  .cidade time span,.cidade small{display:block;margin:0}
+  .cidade small{display:block;margin:0}
   .lista summary{grid-template-columns:minmax(0,1fr) 34px;padding:17px 12px}
   .lista summary small{grid-column:1;margin-top:4px}
   .lista summary::after{grid-column:2;grid-row:1/3}
@@ -209,8 +210,9 @@ footer > p{margin-top:22px}
   .linhas{grid-template-columns:minmax(0,1fr);gap:18px}
   .fontes ol{columns:1}
 }
-@media (max-width:359px){.cidade b{font-size:12.5px;white-space:nowrap}.cidade b::before{display:none}.cidade figcaption{padding-inline:14px}}
+@media (max-width:389px){.cidade b{font-size:12.5px;white-space:nowrap}.cidade figcaption{gap:12px;padding-inline:14px}.cidade .ponto::before{margin-right:6px}}
+@media (max-width:349px){.cidade .ponto::before{display:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ilha{background:var(--fundo)!important}figcaption{background:#fff!important}}
 @media (prefers-reduced-transparency:reduce){.ilha{background:var(--fundo)!important}.cidade figcaption{background:#fff}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cidade time i{display:none}}
 @media print{.ilha,.cidade,.botao,.base button{display:none!important}.pagina{display:block}.familia{color:#000}}

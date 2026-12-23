@@ -4,39 +4,51 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const raiz = document.documentElement;
 
-  // ---------- a hora em cada cidade ----------
+  // ---------- a hora em cada cidade, ao vivo ----------
   const relogios = $$('time[data-fuso]').map(el => {
-    const [hora, dia] = ['data-hora', 'data-dia'].map(a => $(`[${a}]`, el));
+    const [hora, seg, dia] = ['data-hora', 'data-seg', 'data-dia'].map(a => $(`[${a}]`, el));
     const timeZone = el.dataset.fuso;
     return {
-      el, hora, dia,
+      el, hora, seg, dia,
       h: new Intl.DateTimeFormat('pt-BR', { timeZone, hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }),
       d: new Intl.DateTimeFormat('pt-BR', { timeZone, weekday: 'long' }),
     };
   });
-  const acertar = () => {
-    const agora = new Date();
-    for (const r of relogios) {
-      const p = Object.fromEntries(r.h.formatToParts(agora).map(x => [x.type, x.value]));
-      r.hora.textContent = `${+p.hour}h${p.minute}`;
-      r.dia.textContent = r.d.format(agora);
-      r.el.dateTime = agora.toISOString();
-      r.el.hidden = false;
-    }
-  };
-  acertar();
-  setInterval(acertar, 15000);
 
-  // ---------- dias até a audiência (contados no calendário do Brasil) ----------
+  // dias até a audiência, contados no calendário do Brasil
   const audiencia = Date.UTC(2027, 0, 21);
-  const [ano, mes, dia] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date()).split('-').map(Number);
-  const faltam = Math.round((audiencia - Date.UTC(ano, mes - 1, dia)) / 864e5);
-  const contagem = $('#contagem');
-  if (faltam > 1) contagem.textContent = `Faltam ${faltam} dias`;
-  else if (faltam === 1) contagem.textContent = 'É amanhã';
-  else if (faltam === 0) contagem.textContent = 'É hoje';
-  else contagem.textContent = 'de 2027';
-  if (faltam < 0) $('#ate').remove();
+  const hojeNoBrasil = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' });
+  const contar = agora => {
+    const [ano, mes, dia] = hojeNoBrasil.format(agora).split('-').map(Number);
+    const faltam = Math.round((audiencia - Date.UTC(ano, mes - 1, dia)) / 864e5);
+    $('#contagem').textContent = faltam > 1 ? `Faltam ${faltam} dias` : faltam === 1 ? 'É amanhã' : faltam === 0 ? 'É hoje' : 'de 2027';
+    if (faltam < 0) $('#ate')?.remove();
+  };
+
+  // hora, dia da semana e prazo só mudam na virada do minuto; os segundos são os mesmos nas duas cidades
+  let minuto, espera, naTela = true;
+  const bater = () => {
+    clearTimeout(espera);
+    const agora = new Date(), m = Math.floor(agora / 6e4);
+    if (m !== minuto) {
+      minuto = m;
+      for (const r of relogios) {
+        const p = Object.fromEntries(r.h.formatToParts(agora).map(x => [x.type, x.value]));
+        r.hora.textContent = `${+p.hour}h${p.minute}`;
+        r.dia.textContent = r.d.format(agora);
+        r.el.dateTime = agora.toISOString();
+        r.el.hidden = false;
+      }
+      contar(agora);
+    }
+    const s = String(agora.getSeconds()).padStart(2, '0');
+    for (const r of relogios) r.seg.textContent = `${s}s`;
+    // fora da tela, basta acertar uma vez por minuto; com a aba escondida, nada roda
+    if (!document.hidden) espera = setTimeout(bater, naTela ? 1000 - agora % 1000 : 6e4 - agora % 6e4);
+  };
+  bater();
+  document.addEventListener('visibilitychange', bater);
+  new IntersectionObserver(es => { naTela = es.at(-1).isIntersecting; bater(); }).observe($('.cidade'));
 
   const c = window.CAMPANHA || {};
   const el = (tag, texto, attrs = {}) => Object.assign(document.createElement(tag), { textContent: texto }, attrs);
