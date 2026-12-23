@@ -196,6 +196,7 @@ footer{width:min(100% - 2*max(4vw,20px),1200px);margin:clamp(64px,7.4vw,104px) a
 footer > p{margin-top:22px}
 .base{margin-top:16px}
 
+@keyframes desce{from{opacity:0;translate:0 -8px}}
 @media (max-width:980px){
   .pagina{grid-template:"abre" "lado" "corpo" / minmax(0,1fr)}
   .lado{margin-top:32px}
@@ -213,6 +214,16 @@ footer > p{margin-top:22px}
   .menu summary::after{display:none}
   .menu div{position:absolute;inset:calc(100% + 8px) 0 auto;display:grid;padding:8px;border-radius:26px;background:var(--fundo);box-shadow:var(--contorno),var(--sombra);font-size:18px}
   .menu div a{padding:16px 14px;border-radius:18px;color:var(--tinta)}
+  /* abre: as linhas se cruzam em X e o painel desce; fecha: o caminho de volta */
+  .menu path{transform-origin:12px 8.5px;transition:transform .32s cubic-bezier(.3,.9,.3,1)}
+  .menu path+path{transform-origin:12px 15.5px}
+  .menu[open] path{transform:translateY(3.5px) rotate(45deg)}
+  .menu[open] path+path{transform:translateY(-3.5px) rotate(-45deg)}
+  .menu[open] div{animation:desce .3s cubic-bezier(.2,.8,.3,1)}
+  .menu[open] div a{animation:desce .36s cubic-bezier(.2,.8,.3,1) calc(var(--n,0)*30ms) backwards}
+  .menu a:nth-child(2){--n:1}.menu a:nth-child(3){--n:2}.menu a:nth-child(4){--n:3}.menu a:nth-child(5){--n:4}
+  .menu:not([open]) div{opacity:0;translate:0 -8px;transition:opacity .18s,translate .18s}
+  .menu::details-content{transition:content-visibility .18s allow-discrete}
   .cidade,.retrato{aspect-ratio:1/1}
   .cidade img{object-position:44% 50%}
   .cidade figcaption{left:12px;justify-content:space-between;padding-inline:18px}
@@ -234,5 +245,5 @@ footer > p{margin-top:22px}
 @media (max-width:349px){.cidade .ponto::before{display:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ilha{background:var(--fundo)!important}figcaption{background:#fff!important}}
 @media (prefers-reduced-transparency:reduce){.ilha{background:var(--fundo)!important}.cidade figcaption{background:#fff}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cidade time i{display:none}.barra i,.luz span::before{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cidade time i{display:none}.barra i,.luz span::before,.menu path,.menu:not([open]) div{transition:none}.menu[open] div,.menu[open] div a{animation:none}.menu::details-content{transition:none}}
 @media print{.ilha,.cidade,.botao{display:none!important}.pagina{display:block}.familia{color:#000}}
