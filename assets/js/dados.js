@@ -14,6 +14,7 @@ window.CAMPANHA = {
   // Exemplo: { arquivo: "assets/img/familia-1.jpg", descricao: "Matheus e a mãe na varanda de casa", legenda: "Rio Preto, 2025" }
   // Com a lista vazia, a página não mostra espaço nenhum.
   fotos: [
+    { arquivo: "assets/img/matheus-amigos.webp", descricao: "Matheus, ao fundo, sorri ao lado de três amigos na beira de uma quadra, à noite", legenda: "Matheus, ao fundo, e os amigos" },
     { arquivo: "assets/img/matheus-namorada.webp", descricao: "Matheus e a namorada de costas, de mãos dadas, em uma calçada com árvores e lanternas coloridas", legenda: "Matheus e a namorada" }
   ],
 
