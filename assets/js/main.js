@@ -217,7 +217,7 @@
 
     $('#titular').textContent = conta.nome;
     $('#titular').after(`${conta.parentesco ? `, ${conta.parentesco}` : ''}${conta.banco ? ` (${conta.banco})` : ''}.`);
-    if (c.atualizado) $('#extrato').textContent = `Total conferido no extrato em ${c.atualizado}.`;
+    if (c.atualizado) $('#extrato').textContent = `Total atualizado em ${c.atualizado}.`;
 
     const desenhar = () => {
       if (!window.QR) return;
@@ -268,24 +268,24 @@
 
   // ---------- placar das doações: total, barra, apoiadores e contas ----------
   const metaTexto = $('tfoot [data-meta]').textContent;
-  const inteiro = v => real(Math.floor(v));
+  const exato = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const barra = $('#barra');
   let soma = 0;
 
   const mostrar = (total, apoiadores) => {
     const pct = meta ? total / meta * 100 : 0;
     soma = total;
-    $('i', barra).style.width = `${Math.min(100, pct)}%`;
+    $('i', barra).style.width = total > 0 ? `max(12px, ${Math.min(100, pct)}%)` : 0;
     barra.setAttribute('aria-valuenow', Math.min(100, Math.floor(pct)));
-    barra.setAttribute('aria-valuetext', `${inteiro(total)} de ${metaTexto}`);
+    barra.setAttribute('aria-valuetext', `${exato(total)} de ${metaTexto}`);
     // antes da primeira doação, o número grande é a meta; depois, o total arrecadado
     $('#valor-nota').hidden = !(total > 0);
     if (total > 0) {
       $('#valor-nome').textContent = 'Arrecadado';
-      $('#valor').textContent = inteiro(total);
+      $('#valor').textContent = exato(total);
       $('#valor-nota').textContent = `de ${metaTexto}`;
-      $('#placar-pct').textContent = pct < 1 ? 'menos de 1% da meta' : `${Math.floor(pct)}% da meta`;
-      $('#placar-resto').textContent = total < meta ? `Faltam ${real(Math.ceil(meta - total))}` : 'Meta alcançada';
+      $('#placar-pct').textContent = pct < 1 ? 'Menos de 1% da meta' : `${Math.floor(pct)}% da meta`;
+      $('#placar-resto').textContent = total < meta ? `Faltam ${exato(Math.round((meta - total) * 100) / 100)}` : 'Meta alcançada';
     }
     if (apoiadores > 0) {
       $('#apoiadores').hidden = false;
@@ -294,10 +294,10 @@
     contas();
   };
   const contas = () => {
-    if (!(soma > 0)) return;
+    const gastos = Array.isArray(c.gastos) ? c.gastos : [];
+    if (!(soma > 0) || !gastos.length) return;  // sem gastos lançados, a tabela só repetiria o total
     $('#contas').hidden = false;
     $('#contas-data').textContent = c.atualizado ? `Gastos atualizados em ${c.atualizado}.` : '';
-    const gastos = Array.isArray(c.gastos) ? c.gastos : [];
     const linha = (nome, nota, valor) => {
       const tr = document.createElement('tr');
       const th = el('th', nome, { scope: 'row' });
