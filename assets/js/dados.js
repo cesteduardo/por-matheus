@@ -12,12 +12,12 @@ window.CAMPANHA = {
 
   // Outras fotos, de Matheus com a família e pessoas próximas. Coloque os arquivos em assets/img e descreva cada um.
   // Exemplo: { arquivo: "assets/img/familia-1.jpg", descricao: "Matheus e a mãe na varanda de casa", legenda: "Rio Preto, 2025" }
-  // Fotos na vertical levam "emPe: true" e vêm antes das outras. Com a lista vazia, a página não mostra espaço nenhum.
+  // Use fotos na vertical (proporção 4 por 5). Com três ou mais, elas giram em um carrossel, na ordem da lista. Com a lista vazia, a página não mostra nada.
   fotos: [
-    { arquivo: "assets/img/matheus-crianca.webp", descricao: "Porta-retrato com uma foto de Matheus criança, de cartola, paletó e gravata, segurando uma bengala", legenda: "Matheus criança, em foto na casa da avó", emPe: true },
-    { arquivo: "assets/img/matheus-casal.webp", descricao: "Matheus e a namorada de costas, de mãos dadas, em uma calçada com árvores e lanternas coloridas", legenda: "Matheus e a namorada", emPe: true },
-    { arquivo: "assets/img/matheus-acai.webp", descricao: "Matheus, no centro, com um leve sorriso, toma açaí em casa com dois amigos", legenda: "Matheus, no centro, com amigos. À direita, um dos autores desta página" },
-    { arquivo: "assets/img/matheus-amigos.webp", descricao: "Matheus, ao fundo, sorri ao lado de três amigos na beira de uma quadra, à noite", legenda: "Matheus, ao fundo, com amigos" }
+    { arquivo: "assets/img/matheus-casal.webp", descricao: "Matheus e a namorada de costas, de mãos dadas, em uma calçada com árvores e lanternas coloridas", legenda: "Matheus e a namorada" },
+    { arquivo: "assets/img/matheus-crianca.webp", descricao: "Porta-retrato com uma foto de Matheus criança, de cartola, paletó e gravata, segurando uma bengala", legenda: "Matheus criança, em foto na casa da avó" },
+    { arquivo: "assets/img/acai.webp", descricao: "Matheus, no centro, com um leve sorriso, toma açaí em casa com dois amigos", legenda: "Matheus, no centro, com amigos. À direita, um dos autores desta página" },
+    { arquivo: "assets/img/quadra.webp", descricao: "Matheus, ao fundo, sorri ao lado de três amigos na beira de uma quadra, à noite", legenda: "Matheus, ao fundo, com amigos" }
   ],
 
   // Notícias do caso, da mais nova para a mais antiga. A seção só aparece quando houver alguma.

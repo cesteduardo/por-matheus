@@ -183,21 +183,29 @@ sup a:hover{color:var(--tinta);text-decoration:underline}
 .familia p{margin-top:12px;font-size:clamp(22px,2.4vw,31px);font-weight:700;line-height:1.24;letter-spacing:-.035em;text-wrap:balance}
 .familia p+p{margin-top:.7em}
 .familia+p{margin-top:28px}
-/* celular: as fotos em pé dividem a linha; as deitadas ocupam a largura toda */
-.album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
-.album figure{display:flex;flex-direction:column;grid-column:span 2;border-radius:0}
-.album img{flex:1;min-height:0;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
-.album .em-pe{grid-column:span 1}
-.album .em-pe img{aspect-ratio:3/4}
-.album figcaption{margin-top:8px;font-size:14px;color:var(--tinta-3)}
-@media (max-width:599px){.album .em-pe figcaption{min-height:2lh}}
-/* telas maiores, com duas em pé e duas deitadas: xadrez */
-@media (min-width:600px){
-  .album figure{grid-column:span 1}
-  .album .em-pe{grid-row:span 2}
-  .album .em-pe+.em-pe{grid-area:2/2/span 2}
-  .album .em-pe+.em-pe+figure{grid-area:1/2}
-}
+/* fotos: carrossel sem fim, com guia de pontos */
+.album{margin-top:30px}
+.palco{display:grid;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.album[data-arrasta] .palco{cursor:grabbing}
+.palco figure{grid-area:1/1;justify-self:center;width:max(60%,min(78%,300px));border-radius:0;overflow:visible}
+.palco img{aspect-ratio:4/5;object-fit:cover;border-radius:28px;pointer-events:none}
+.palco figcaption{margin-top:12px;text-align:center;text-wrap:balance;font-size:14px;color:var(--tinta-3)}
+.palco.fixo{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;cursor:auto;-webkit-mask:none;mask:none}
+.palco.fixo figure{grid-area:auto;width:100%}
+.guia{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.pontos,.toca{height:48px;border-radius:99px;background:var(--leve);box-shadow:var(--contorno)}
+.pontos{display:flex;align-items:center;padding:0 14px}
+.pontos button{padding:12px 8px;border:0;background:none;cursor:pointer}
+.pontos i{display:block;position:relative;overflow:hidden;width:8px;height:8px;border-radius:4px;background:var(--tinta-3);transition:width .45s cubic-bezier(.3,.7,.2,1)}
+.pontos [aria-current] i{width:46px;background:rgb(86 106 138/.32)}
+.pontos [aria-current] i::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--tinta);animation:encher 5.5s linear both paused}
+.album[data-toca][data-vista]:not([data-arrasta]) .pontos i::after{animation-play-state:running}
+@keyframes encher{from{transform:translateX(-84%)}}
+.toca{display:grid;place-items:center;width:48px;padding:0;border:0;color:var(--tinta);cursor:pointer}
+.toca svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.toca .segue{fill:currentColor;stroke-width:2}
+.album[data-toca] .segue,.album:not([data-toca]) .pausa{display:none}
+@media (max-width:599px){.album{margin-inline:calc(50% - 50vw)}.palco{-webkit-mask:none;mask:none}}
 
 /* listas que se abrem: a etapa à vista, o detalhe a um toque */
 .lista{margin-top:26px;padding:8px clamp(8px,1vw,12px);border-radius:var(--raio);background:var(--leve);box-shadow:var(--contorno)}

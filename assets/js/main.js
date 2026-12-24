@@ -73,18 +73,109 @@
     $('#extrato').hidden = true;
   }
 
-  // ---------- fotos da família ----------
+  // ---------- fotos: com três ou mais, um carrossel sem fim ----------
+  const carrossel = (album, palco, figs) => {
+    const n = figs.length, quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let pos = 0, alvo = 0, vel = 0, quadro = 0, antes = 0;
+    const volta = d => d - n * Math.round(d / n);  // de uma foto a outra pelo lado mais curto
+    const passo = () => figs[0].offsetWidth + 14;
+    const desenhar = () => figs.forEach((f, i) => {
+      const d = volta(i - pos);
+      f.style.transform = `translateX(calc(${d * 100}% + ${d * 14}px))`;
+      f.lastChild.style.opacity = Math.max(0, 1 - 2.5 * Math.abs(d));
+    });
+    const mola = t => {
+      const dt = Math.min(.032, (t - antes) / 1000 || .016);
+      antes = t;
+      vel += (81 * (alvo - pos) - 18 * vel) * dt;
+      pos += vel * dt;
+      if (Math.abs(alvo - pos) < .0005 && Math.abs(vel) < .005) { pos = alvo; vel = quadro = 0; } else quadro = requestAnimationFrame(mola);
+      desenhar();
+    };
+
+    // guia: um ponto por foto; o da vez vira uma barra que se enche
+    const guia = el('div', '', { className: 'guia' }), pontos = el('div', '', { className: 'pontos' });
+    const botoes = figs.map((f, i) => {
+      const b = el('button', '', { type: 'button' });
+      b.setAttribute('aria-label', `Foto ${i + 1} de ${n}`);
+      b.append(document.createElement('i'));
+      b.addEventListener('click', () => ir(alvo + volta(i - alvo)));
+      return b;
+    });
+    const ir = k => {
+      alvo = Math.round(k);
+      const vez = (alvo % n + n) % n;
+      botoes.forEach((b, i) => { if (i === vez) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      cancelAnimationFrame(quadro);
+      if (quieto) { pos = alvo; desenhar(); } else quadro = requestAnimationFrame(t => { antes = t - 16; mola(t); });
+    };
+    pontos.addEventListener('animationend', () => ir(alvo + 1));
+    pontos.append(...botoes);
+
+    const toca = el('button', '', { type: 'button', className: 'toca' });
+    toca.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pausa" d="M8.5 6.5v11M15.5 6.5v11"/><path class="segue" d="M8.5 6.2v11.6L18 12z"/></svg>';
+    const tocar = sim => { album.toggleAttribute('data-toca', sim); toca.setAttribute('aria-label', sim ? 'Pausar as fotos' : 'Passar as fotos'); };
+    toca.addEventListener('click', () => tocar(!album.hasAttribute('data-toca')));
+    guia.append(pontos, toca);
+    album.append(guia);
+    tocar(!quieto);
+
+    // dedo, mouse e trackpad
+    let x0 = null, p0 = 0, ux = 0, ut = 0, v = 0, andou = false, solta = 0;
+    palco.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      x0 = ux = e.clientX; p0 = pos; ut = e.timeStamp; v = 0; andou = false;
+    });
+    palco.addEventListener('pointermove', e => {
+      if (x0 === null || (!andou && Math.abs(e.clientX - x0) < 6)) return;
+      if (!andou) { andou = true; x0 = e.clientX; p0 = pos; cancelAnimationFrame(quadro); palco.setPointerCapture(e.pointerId); album.dataset.arrasta = ''; }
+      v = (ux - e.clientX) / passo() / Math.max(8, e.timeStamp - ut) * 1000;
+      ux = e.clientX; ut = e.timeStamp;
+      pos = p0 + (x0 - e.clientX) / passo();
+      desenhar();
+    });
+    const soltar = e => {
+      if (x0 === null) return;
+      x0 = null;
+      delete album.dataset.arrasta;
+      if (andou) { vel = Math.max(-4, Math.min(4, v)); ir(Math.max(alvo - 1, Math.min(alvo + 1, Math.round(pos + v * .18)))); }
+      else if (e.type === 'pointerup') {
+        const r = palco.getBoundingClientRect(), k = Math.round((e.clientX - r.left - r.width / 2) / passo());
+        if (k) ir(alvo + k);
+      }
+    };
+    palco.addEventListener('pointerup', soltar);
+    palco.addEventListener('pointercancel', soltar);
+    palco.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      cancelAnimationFrame(quadro);
+      vel = 0;
+      pos = Math.max(alvo - 1, Math.min(alvo + 1, pos + e.deltaX / passo()));
+      desenhar();
+      clearTimeout(solta);
+      solta = setTimeout(() => ir(Math.abs(pos - alvo) > .15 ? alvo + Math.sign(pos - alvo) : alvo), 90);
+    }, { passive: false });
+
+    // só anda quando está à vista; as fotos carregam um pouco antes
+    new IntersectionObserver(es => album.toggleAttribute('data-vista', es.at(-1).isIntersecting), { threshold: .4 }).observe(palco);
+    const chega = new IntersectionObserver(es => { if (es.at(-1).isIntersecting) { figs.forEach(f => { f.firstChild.loading = 'eager'; }); chega.disconnect(); } }, { rootMargin: '600px' });
+    chega.observe(palco);
+    ir(0);
+    desenhar();
+  };
   const fotos = (c.fotos || []).filter(f => f.arquivo);
   if (fotos.length) {
-    const album = $('#album');
-    album.hidden = false;
-    album.append(...fotos.map(f => {
+    const album = $('#album'), palco = el('div', '', { className: 'palco' });
+    const figs = fotos.map(f => {
       const fig = document.createElement('figure');
-      if (f.emPe) fig.className = 'em-pe';
-      fig.append(el('img', '', { src: f.arquivo, alt: f.descricao || '', loading: 'lazy' }));
-      if (f.legenda) fig.append(el('figcaption', f.legenda));
+      fig.append(el('img', '', { src: f.arquivo, alt: f.descricao || '', loading: 'lazy', draggable: false }), el('figcaption', f.legenda || ''));
       return fig;
-    }));
+    });
+    palco.append(...figs);
+    album.append(palco);
+    album.hidden = false;
+    if (figs.length > 2) carrossel(album, palco, figs); else palco.classList.add('fixo');
   }
 
   // ---------- atualizações ----------
