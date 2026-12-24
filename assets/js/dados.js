@@ -10,10 +10,12 @@ window.CAMPANHA = {
   // Meta da campanha, em reais.
   meta: 60000,
 
-  // Outras fotos, de Matheus com a família. Coloque os arquivos em assets/img e descreva cada um.
+  // Outras fotos, de Matheus com a família e pessoas próximas. Coloque os arquivos em assets/img e descreva cada um.
   // Exemplo: { arquivo: "assets/img/familia-1.jpg", descricao: "Matheus e a mãe na varanda de casa", legenda: "Rio Preto, 2025" }
   // Com a lista vazia, a página não mostra espaço nenhum.
-  fotos: [],
+  fotos: [
+    { arquivo: "assets/img/matheus-namorada.webp", descricao: "Matheus e a namorada de costas, de mãos dadas, em uma calçada com árvores e lanternas coloridas", legenda: "Matheus e a namorada" }
+  ],
 
   // Notícias do caso, da mais nova para a mais antiga. A seção só aparece quando houver alguma.
   // Exemplo: atualizacoes: [["5 de janeiro", "A família contratou a defesa."]]
