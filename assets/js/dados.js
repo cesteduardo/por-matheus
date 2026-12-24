@@ -10,12 +10,6 @@ window.CAMPANHA = {
   // Meta da campanha, em reais.
   meta: 60000,
 
-  // Foto principal, só dele, de um dia comum, na vertical e com 900 px de largura ou mais. Ocupa o espaço reservado na abertura.
-  // Sem foto, o espaço some sozinho quando as doações abrem, e a foto do tribunal sobe para o lugar.
-  // "foco" é o ponto que nunca pode ser cortado, em porcentagem: horizontal e vertical.
-  // Exemplo: { arquivo: "assets/img/matheus.jpg", descricao: "Matheus sorrindo na calçada de casa", legenda: "Rio Preto, 2025", foco: "50% 30%" }
-  retrato: null,
-
   // Outras fotos, de Matheus com a família. Coloque os arquivos em assets/img e descreva cada um.
   // Exemplo: { arquivo: "assets/img/familia-1.jpg", descricao: "Matheus e a mãe na varanda de casa", legenda: "Rio Preto, 2025" }
   // Com a lista vazia, a página não mostra espaço nenhum.

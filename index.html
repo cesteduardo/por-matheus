@@ -41,7 +41,7 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
   <p class="aviso"><span class="ponto vinho" data-fechado hidden><b>Doações ainda fechadas.</b> Não envie dinheiro a ninguém em nome desta página.</span><span class="ponto verde" data-aberto><b>Doações abertas.</b> Doe apenas pelos meios desta página.</span></p>
   <h1>Matheus está preso na Malásia. <span>Precisa de um advogado<span id="ate"> antes de 21 de janeiro</span>.</span></h1>
   <div class="dele">
-    <figure class="retrato vaga" id="retrato" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="4.1"/><path d="M4.2 20.4c.7-4 3.7-6.2 7.8-6.2s7.1 2.2 7.8 6.2"/></svg><p>Espaço para a foto de Matheus</p></figure>
+    <figure class="retrato"><img src="assets/img/matheus.webp" srcset="assets/img/matheus-celular.webp 640w, assets/img/matheus.webp 1024w" sizes="(max-width: 760px) calc(100vw - 40px), 340px" width="1024" height="1024" fetchpriority="high" alt="Matheus, de óculos e camiseta estampada, em uma academia, com os braços erguidos"></figure>
     <p class="resumo">Matheus Nunes Barbosa tem 22 anos e é de São José do Rio Preto. Foi vítima de tráfico de pessoas: aceitou uma oferta de emprego falsa na Malásia e acabou preso. A família não tem como pagar a defesa. Somos amigos dele e criamos esta página para ajudar.</p>
   </div>
 </section>
@@ -77,14 +77,6 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
 </div></aside>
 
 <div class="corpo">
-<figure class="cidade">
-  <picture><source media="(max-width:760px)" srcset="assets/img/tribunal-celular.webp" width="618" height="618"><img src="assets/img/tribunal.webp" width="934" height="420" alt="Fachada do Complexo de Tribunais de Kuala Lumpur, com cúpula e colunas, sob um céu nublado" fetchpriority="high"></picture>
-  <figcaption>
-    <div><b class="ponto verde">São José do Rio Preto</b><time data-fuso="America/Sao_Paulo" hidden><span data-hora></span> <i data-seg></i> <small data-dia></small></time></div>
-    <div><b class="ponto vinho">Kuala Lumpur</b><time data-fuso="Asia/Kuala_Lumpur" hidden><span data-hora></span> <i data-seg></i> <small data-dia></small></time></div>
-  </figcaption>
-</figure>
-
 <section id="nunes">
   <h2>Quem é o Nunes</h2>
   <p>Matheus Nunes Barbosa tem 22 anos. Vive com a mãe, a irmã e os avós.</p>
@@ -101,7 +93,13 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
   </div>
   <p>Matheus trabalhava no setor automotivo, na Polônia, quando recebeu a proposta de emprego na Malásia. Viajou com dois amigos, também brasileiros. No dia 4 de dezembro, os três foram presos em Kuala Lumpur, sob acusação de roubo.<sup><a href="#fonte-1" aria-label="Fonte 1">1</a> <a href="#fonte-2" aria-label="Fonte 2">2</a> <a href="#fonte-3" aria-label="Fonte 3">3</a></sup> No dia 17, foram levados para um presídio.<sup><a href="#fonte-3" aria-label="Fonte 3">3</a></sup></p>
   <p>Se condenados, podem ser punidos com até 20 anos de prisão, além de açoites.<sup><a href="#fonte-1" aria-label="Fonte 1">1</a> <a href="#fonte-2" aria-label="Fonte 2">2</a> <a href="#fonte-3" aria-label="Fonte 3">3</a></sup> O início do julgamento foi suspenso porque Matheus e um dos amigos não dominam o inglês. A audiência de 21 de janeiro deve ter um intérprete.<sup><a href="#fonte-3" aria-label="Fonte 3">3</a></sup> A Embaixada do Brasil acompanha o caso.<sup><a href="#fonte-1" aria-label="Fonte 1">1</a> <a href="#fonte-2" aria-label="Fonte 2">2</a> <a href="#fonte-3" aria-label="Fonte 3">3</a></sup></p>
-  <div id="lugar"></div>
+  <figure class="cidade">
+  <picture><source media="(max-width:760px)" srcset="assets/img/tribunal-celular.webp" width="618" height="618"><img src="assets/img/tribunal.webp" width="934" height="420" alt="Fachada do Complexo de Tribunais de Kuala Lumpur, com cúpula e colunas, sob um céu nublado" loading="lazy"></picture>
+  <figcaption>
+    <div><b class="ponto verde">São José do Rio Preto</b><time data-fuso="America/Sao_Paulo" hidden><span data-hora></span> <i data-seg></i> <small data-dia></small></time></div>
+    <div><b class="ponto vinho">Kuala Lumpur</b><time data-fuso="Asia/Kuala_Lumpur" hidden><span data-hora></span> <i data-seg></i> <small data-dia></small></time></div>
+  </figcaption>
+</figure>
 </section>
 
 <section id="atualizacoes" hidden><h2>Atualizações</h2><dl class="linhas"></dl></section>

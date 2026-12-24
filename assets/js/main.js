@@ -73,18 +73,6 @@
     $('#extrato').hidden = true;
   }
 
-  // ---------- retrato: a foto dele entra na abertura; sem ela, o espaço só aparece com as doações fechadas ----------
-  const vaga = $('#retrato');
-  if (c.retrato && c.retrato.arquivo) {
-    const img = el('img', '', { src: c.retrato.arquivo, alt: c.retrato.descricao || 'Retrato de Matheus' });
-    if (c.retrato.foco) img.style.objectPosition = c.retrato.foco;
-    vaga.classList.remove('vaga');
-    vaga.replaceChildren(img);
-    if (c.retrato.legenda) vaga.append(el('figcaption', c.retrato.legenda));
-    vaga.hidden = false;
-  } else vaga.hidden = !!chave;
-  if (!vaga.hidden) $('#lugar').append($('.cidade'));
-
   // ---------- fotos da família ----------
   const fotos = (c.fotos || []).filter(f => f.arquivo);
   if (fotos.length) {

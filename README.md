@@ -35,6 +35,6 @@ A página não sabe quem pagou, só quem gerou o código. Por isso a barra é at
 
 ## Créditos
 
-- Foto: [Kuala Lumpur Courts Complex in April 2020 01](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Courts_Complex_in_April_2020_01.jpg), de Renek78, no Wikimedia Commons, recortada, escurecida e tingida de azul, sob licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Foto do tribunal: [Kuala Lumpur Courts Complex in April 2020 01](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Courts_Complex_in_April_2020_01.jpg), de Renek78, no Wikimedia Commons, recortada, escurecida e tingida de azul, sob licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - QR Code: [uqr](https://github.com/unjs/uqr), sob licença MIT, sobre o gerador do Project Nayuki.
 - Fonte: [Inter](https://github.com/rsms/inter), sob licença SIL Open Font License 1.1.
