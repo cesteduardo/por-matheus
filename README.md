@@ -6,13 +6,22 @@ Página da campanha para ajudar a família de Matheus Nunes Barbosa a pagar a de
 
 ## Como editar
 
-- Durante a campanha, só `assets/js/dados.js` precisa mudar: link da vaquinha, chave Pix, meta, fotos, atualizações e contas. Cada campo traz um exemplo.
-- Com `link` vazio, a página fica fechada. Com o link preenchido, os botões de doação aparecem.
+- Durante a campanha, só `assets/js/dados.js` precisa mudar: conta do Pix, link da vaquinha, meta, fotos, atualizações e contas. Cada campo traz um exemplo.
+- Com `conta.chave` e `link` vazios, a página fica fechada. Com um dos dois preenchido, as doações abrem.
 - Os textos estão em `index.html`. O visual está em `assets/css/style.css`.
 
 Site estático, sem etapa de montagem: basta abrir `index.html`.
 
-## Placar ao vivo
+## Pix direto
+
+Quem doa digita o valor, e a página gera o código Pix e o QR Code para a conta da família. Tudo acontece no aparelho da pessoa: nenhum dado passa pelo site.
+
+1. Em `assets/js/dados.js`, preencher `conta` com a chave **aleatória**, o nome completo da titular e o banco. Celular, CPF e e-mail são recusados, porque ficariam legíveis no código e neste repositório, que é público.
+2. Fazer um Pix de R$ 1 e conferir o nome que aparece no banco.
+
+A página não sabe quem pagou, só quem gerou o código. Por isso a barra sobe à mão: some os depósitos do extrato e atualize `arrecadado`, `apoiadores` e `atualizado`. No extrato, os códigos gerados aqui podem aparecer com o identificador `PORMATHEUS`, se o banco o mostrar.
+
+## Placar ao vivo da Vakinha
 
 A página mostra o total, a barra e os apoiadores. Sem o placar ligado, valem os números digitados em `dados.js`.
 
@@ -33,4 +42,5 @@ O GitHub lê a página pública da vaquinha mais ou menos a cada 5 minutos, e o 
 ## Créditos
 
 - Foto: [Kuala Lumpur Courts Complex in April 2020 01](https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Courts_Complex_in_April_2020_01.jpg), de Renek78, no Wikimedia Commons, recortada, escurecida e tingida de azul, sob licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- QR Code: [uqr](https://github.com/unjs/uqr), sob licença MIT, sobre o gerador do Project Nayuki.
 - Fonte: [Inter](https://github.com/rsms/inter), sob licença SIL Open Font License 1.1.

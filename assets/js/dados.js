@@ -1,7 +1,12 @@
 /* ÚNICO ARQUIVO A EDITAR DURANTE A CAMPANHA.
-   Enquanto "link" estiver vazio, a página permanece fechada para doações. */
+   Enquanto "conta.chave" e "link" estiverem vazios, a página permanece fechada para doações. */
 window.CAMPANHA = {
-  // Endereço da vaquinha, criada em nome de um familiar. Só preencha com a autorização da família.
+  // Pix direto na conta da família: a pessoa digita o valor, e a página gera o código. Só preencha com a autorização de quem recebe.
+  // A chave precisa ser ALEATÓRIA. Celular, CPF e e-mail são recusados, porque ficariam legíveis no código e neste arquivo, que é público.
+  // Exemplo: { chave: "123e4567-e89b-12d3-a456-426614174000", nome: "Nome Completo da Titular", parentesco: "mãe de Matheus", banco: "Nome do Banco" }
+  conta: { chave: "", nome: "", parentesco: "mãe de Matheus", banco: "" },
+
+  // Outra opção: endereço de uma vaquinha em nome de um familiar. Com a conta acima preenchida, este campo é ignorado.
   // Exemplo: "https://www.plataforma.com.br/por-matheus"
   link: "",
 
@@ -22,7 +27,7 @@ window.CAMPANHA = {
   // Com a lista vazia, a página não mostra espaço nenhum.
   fotos: [],
 
-  // Placar ao vivo: endereço do total lido da Vakinha (ver "Placar ao vivo" no README). Vazio, valem os números digitados abaixo.
+  // Placar ao vivo: endereço do total lido da Vakinha (ver "Placar ao vivo da Vakinha" no README). Vazio, valem os números digitados abaixo.
   // Exemplo: "https://raw.githubusercontent.com/cesteduardo/por-matheus/placar/doacoes.json"
   placar: "",
 
@@ -34,6 +39,7 @@ window.CAMPANHA = {
   // Exemplo: arrecadado: 8450, atualizado: "3 de janeiro de 2027",
   //          gastos: [["2 de janeiro", "Honorários, primeira parcela", 5000]]
   // Com o placar ao vivo ligado, "arrecadado" e "apoiadores" vêm sozinhos da vaquinha; aqui ficam só os gastos.
+  // No Pix direto, some os depósitos do extrato e atualize os três campos abaixo.
   arrecadado: 0,
   apoiadores: 0,
   atualizado: "",

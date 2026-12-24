@@ -48,6 +48,7 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
   <div class="barra" id="barra" role="progressbar" aria-label="Arrecadação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="R$ 0 de R$ 60 mil"><i></i></div>
   <p class="placar"><b id="placar-pct">R$ 0 arrecadados</b> <span id="placar-resto">0%</span></p>
   <p class="ponto verde" id="ao-vivo" hidden></p>
+  <p id="extrato" hidden></p>
   <dl class="fatos">
     <div><dt>Preso desde</dt><dd>4 de dezembro</dd></div>
     <div><dt>Audiência prevista</dt><dd>21 de janeiro <span id="contagem">de 2027</span></dd></div>
@@ -58,7 +59,14 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
     <a class="botao" href="#caso">Entender o caso</a>
   </div>
   <div data-aberto hidden>
-    <a class="botao" href="#ajudar" data-doar>Doar agora</a>
+    <form class="doar" id="doar" data-via="pix" novalidate hidden>
+      <label for="quanto">Quanto você quer doar?</label>
+      <div class="campo"><span aria-hidden="true">R$</span><input id="quanto" inputmode="decimal" autocomplete="off" placeholder="0,00" maxlength="12" aria-describedby="erro"></div>
+      <div class="valores" role="group" aria-label="Valores sugeridos"><button type="button" value="15">R$ 15</button><button type="button" value="30">R$ 30</button><button type="button" value="50">R$ 50</button><button type="button" value="100">R$ 100</button></div>
+      <p class="erro" id="erro" role="alert"></p>
+      <button class="botao" type="submit">Gerar Pix</button>
+    </form>
+    <a class="botao" href="#ajudar" data-doar data-via="link">Doar agora</a>
     <a class="botao botao--claro" href="#ajudar" data-zap rel="noopener">Enviar pelo WhatsApp</a>
     <div class="pix" id="pix" hidden><span>Chave Pix da vaquinha</span><b></b><button type="button">Copiar chave</button></div>
   </div>
@@ -121,7 +129,7 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
   <h3 class="sub">Como o dinheiro será usado</h3>
   <p class="sob" data-fechado>Regras propostas. Passam a valer quando a família as aprovar.</p>
   <dl class="linhas">
-    <div><dt>Direto para a família</dt><dd>A vaquinha fica em nome de um familiar. Nenhum valor passa por nós.</dd></div>
+    <div><dt>Direto para a família</dt><dd>O dinheiro cai na conta de um familiar. Nenhum valor passa por nós.</dd></div>
     <div><dt>Advogado identificado</dt><dd>Só recebe quem tem registro verificado na Malásia, mediante contrato e recibo.</dd></div>
     <div><dt>Prestação de contas</dt><dd>Publicaremos aqui o total e cada gasto, sem expor dados pessoais.</dd></div>
     <div><dt>Se sobrar dinheiro</dt><dd>Informaremos aqui o que a família decidir.</dd></div>
@@ -131,7 +139,7 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
 <section id="duvidas">
   <h2>Dúvidas</h2>
   <div class="lista">
-  <details open><summary><h3>Já posso doar?</h3></summary><div><p data-fechado>Ainda não. As doações só abrem com a autorização da família de Matheus. Desconfie de qualquer chave Pix que circule em nome desta página antes disso.</p><p data-aberto hidden>Sim, pelo botão “Doar agora”. Ele leva à vaquinha em nome da família. Desconfie de chaves Pix enviadas por outros meios.</p></div></details>
+  <details open><summary><h3>Já posso doar?</h3></summary><div><p data-fechado>Ainda não. As doações só abrem com a autorização da família de Matheus. Desconfie de qualquer chave Pix que circule em nome desta página antes disso.</p><div data-aberto hidden><p data-via="pix" hidden>Sim. Digite o valor, e a página gera um código Pix para a conta da mãe de Matheus. Confira o nome dela antes de confirmar. Desconfie de chaves Pix enviadas por outros meios.</p><p data-via="link">Sim, pelo botão “Doar agora”. Ele leva à vaquinha em nome da família. Desconfie de chaves Pix enviadas por outros meios.</p></div></div></details>
   <details><summary><h3>Esta página toma partido?</h3></summary><div><p>Sim, o de Matheus. Ele foi vítima de tráfico de pessoas e precisa de um advogado para mostrar isso à Justiça da Malásia.</p></div></details>
   <details><summary><h3>A doação garante a libertação?</h3></summary><div><p>Não. O dinheiro paga a defesa, não o resultado. A decisão cabe à Justiça da Malásia.</p></div></details>
   <details><summary><h3>E se a defesa gratuita der certo?</h3></summary><div><p>Um agente consular tenta conseguir apoio jurídico por meio de uma organização não governamental.<sup><a href="#fonte-3" aria-label="Fonte 3">3</a></sup> Se der certo, informaremos aqui o que muda no uso do dinheiro.</p></div></details>
@@ -161,6 +169,19 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
   <div class="base"><span>Informações de 23 de dezembro de 2026</span></div>
 </footer>
 
+<dialog id="janela" aria-labelledby="janela-valor">
+  <form method="dialog"><button aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <div class="janela-qr"></div>
+  <div class="janela-texto">
+    <p>Pix para a defesa de Matheus</p>
+    <h2 id="janela-valor"></h2>
+    <button class="botao" type="button" id="copiar">Copiar código Pix</button>
+    <p class="codigo" hidden></p>
+    <p>No app do seu banco, escolha <b>Pix Copia e Cola</b> e cole o código. Se preferir, leia o QR Code com o app.</p>
+    <p class="confira">Antes de confirmar, confira o nome: <b id="titular"></b></p>
+    <p><small>O total do site sobe depois que conferimos o depósito no extrato.</small></p>
+  </div>
+</dialog>
 <script src="assets/js/dados.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
