@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Por Matheus</title>
-<meta name="claude:search" content="Página de vaquinha para ajudar a família de Matheus Nunes Barbosa a pagar a defesa dele na Malásia. Em azul e branco, com vinho e verde nos detalhes, leve e sóbria, com a meta sempre à vista: quem é Matheus, o que aconteceu, o que a defesa exige segundo a lei malaia e os tratados, a meta de R$ 60 mil, as regras de uso do dinheiro, as dúvidas e as fontes. As doações estão fechadas até a família autorizar. Também: campanha de arrecadação, crowdfunding.">
+<meta name="claude:search" content="Página para ajudar a família de Matheus Nunes Barbosa a pagar a defesa dele na Malásia. Em azul e branco, com vinho e verde nos detalhes, leve e sóbria, com a meta sempre à vista: quem é Matheus, o que aconteceu, o que a defesa exige segundo a lei malaia e os tratados, a meta de R$ 60 mil, as regras de uso do dinheiro, as dúvidas e as fontes. As doações estão fechadas até a família autorizar. Também: campanha de arrecadação, crowdfunding.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Matheus Nunes Barbosa, 22 anos, de São José do Rio Preto, foi vítima de tráfico de pessoas e está preso na Malásia desde 4 de dezembro. Entenda o caso e saiba como ajudar a pagar a defesa.">
 <!-- RASCUNHO: esta linha impede que o Google liste a página. Apague-a quando a família autorizar a publicação. -->
@@ -40,14 +40,28 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
 <section class="abre" id="inicio">
   <p class="aviso"><span class="ponto vinho" data-fechado><b>Doações ainda fechadas.</b> Não envie dinheiro a ninguém em nome desta página.</span><span class="ponto verde" data-aberto hidden><b>Doações abertas.</b> Doe apenas pelos meios desta página.</span></p>
   <h1>Matheus está preso na Malásia. <span>Precisa de um advogado<span id="ate"> antes de 21 de janeiro</span>.</span></h1>
-  <p class="resumo">Matheus Nunes Barbosa tem 22 anos e é de São José do Rio Preto. Foi vítima de tráfico de pessoas: aceitou uma oferta de emprego falsa na Malásia e acabou preso. A família não tem como pagar a defesa. Somos amigos dele e criamos esta página para ajudar.</p>
+  <div class="dele">
+    <figure class="retrato vaga" id="retrato"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="4.1"/><path d="M4.2 20.4c.7-4 3.7-6.2 7.8-6.2s7.1 2.2 7.8 6.2"/></svg><p>Espaço para a foto de Matheus</p></figure>
+    <p class="resumo">Matheus Nunes Barbosa tem 22 anos e é de São José do Rio Preto. Foi vítima de tráfico de pessoas: aceitou uma oferta de emprego falsa na Malásia e acabou preso. A família não tem como pagar a defesa. Somos amigos dele e criamos esta página para ajudar.</p>
+  </div>
 </section>
 
 <aside class="lado" id="ajudar" aria-label="Meta e doação"><div class="apoio">
+  <div class="vaga vaga--qr" data-fechado><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM20 14v2.5M17.5 20H20M14 20v-.01"/></svg><p>Espaço para o QR Code do Pix</p></div>
+  <form class="doar" id="doar" data-aberto novalidate hidden>
+    <label for="quanto">Quanto você quer doar?</label>
+    <div class="campo"><span aria-hidden="true">R$</span><input id="quanto" inputmode="decimal" autocomplete="off" placeholder="0,00" maxlength="12" aria-describedby="erro"></div>
+    <div class="valores" role="group" aria-label="Valores sugeridos"><button type="button" value="15">R$ 15</button><button type="button" value="30">R$ 30</button><button type="button" value="50">R$ 50</button><button type="button" value="100">R$ 100</button></div>
+    <p class="erro" id="erro" role="alert"></p>
+    <div class="qr" hidden></div>
+    <p class="nota" id="nota" role="status"></p>
+    <button class="botao" type="submit">Copiar código Pix</button>
+    <p class="codigo" hidden></p>
+    <p class="confira">No app do banco, leia o QR Code ou cole o código em Pix Copia e Cola. Antes de confirmar, confira o nome: <b id="titular"></b></p>
+  </form>
   <p class="valor"><span id="valor-nome">Meta da campanha</span> <b id="valor" data-meta>R$ 60 mil</b> <span id="valor-nota">para a defesa, a viagem de um familiar e a volta ao Brasil</span></p>
   <div class="barra" id="barra" role="progressbar" aria-label="Arrecadação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="R$ 0 de R$ 60 mil"><i></i></div>
   <p class="placar"><b id="placar-pct">R$ 0 arrecadados</b> <span id="placar-resto">0%</span></p>
-  <p class="ponto verde" id="ao-vivo" hidden></p>
   <p id="extrato" hidden></p>
   <dl class="fatos">
     <div><dt>Preso desde</dt><dd>4 de dezembro</dd></div>
@@ -59,29 +73,12 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
     <a class="botao" href="#caso">Entender o caso</a>
   </div>
   <div data-aberto hidden>
-    <form class="doar" id="doar" data-via="pix" novalidate hidden>
-      <label for="quanto">Quanto você quer doar?</label>
-      <div class="campo"><span aria-hidden="true">R$</span><input id="quanto" inputmode="decimal" autocomplete="off" placeholder="0,00" maxlength="12" aria-describedby="erro"></div>
-      <div class="valores" role="group" aria-label="Valores sugeridos"><button type="button" value="15">R$ 15</button><button type="button" value="30">R$ 30</button><button type="button" value="50">R$ 50</button><button type="button" value="100">R$ 100</button></div>
-      <p class="erro" id="erro" role="alert"></p>
-      <button class="botao" type="submit">Gerar Pix</button>
-    </form>
-    <a class="botao" href="#ajudar" data-doar data-via="link">Doar agora</a>
     <a class="botao botao--claro" href="#ajudar" data-zap rel="noopener">Enviar pelo WhatsApp</a>
-    <div class="pix" id="pix" hidden><span>Chave Pix da vaquinha</span><b></b><button type="button">Copiar chave</button></div>
   </div>
   <p class="quem">Em benefício de Matheus Nunes Barbosa. Página feita por amigos dele.</p>
 </div></aside>
 
 <div class="corpo">
-<figure class="cidade">
-  <picture><source media="(max-width:760px)" srcset="assets/img/tribunal-celular.webp" width="618" height="618"><img src="assets/img/tribunal.webp" width="934" height="420" alt="Fachada do Complexo de Tribunais de Kuala Lumpur, com cúpula e colunas, sob um céu nublado" fetchpriority="high"></picture>
-  <figcaption>
-    <div><b class="ponto verde">São José do Rio Preto</b><time data-fuso="America/Sao_Paulo" hidden><span data-hora></span> <i data-seg></i> <small data-dia></small></time></div>
-    <div><b class="ponto vinho">Kuala Lumpur</b><time data-fuso="Asia/Kuala_Lumpur" hidden><span data-hora></span> <i data-seg></i> <small data-dia></small></time></div>
-  </figcaption>
-</figure>
-
 <section id="nunes">
   <h2>Quem é o Nunes</h2>
   <p>Matheus Nunes Barbosa tem 22 anos. Vive com a mãe, a irmã e os avós.</p>
@@ -98,7 +95,15 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
   </div>
   <p>Matheus trabalhava no setor automotivo, na Polônia, quando recebeu a proposta de emprego na Malásia. Viajou com dois amigos, também brasileiros. No dia 4 de dezembro, os três foram presos em Kuala Lumpur, sob acusação de roubo.<sup><a href="#fonte-1" aria-label="Fonte 1">1</a> <a href="#fonte-2" aria-label="Fonte 2">2</a> <a href="#fonte-3" aria-label="Fonte 3">3</a></sup> No dia 17, foram levados para um presídio.<sup><a href="#fonte-3" aria-label="Fonte 3">3</a></sup></p>
   <p>Se condenados, podem ser punidos com até 20 anos de prisão, além de açoites.<sup><a href="#fonte-1" aria-label="Fonte 1">1</a> <a href="#fonte-2" aria-label="Fonte 2">2</a> <a href="#fonte-3" aria-label="Fonte 3">3</a></sup> O início do julgamento foi suspenso porque Matheus e um dos amigos não dominam o inglês. A audiência de 21 de janeiro deve ter um intérprete.<sup><a href="#fonte-3" aria-label="Fonte 3">3</a></sup> A Embaixada do Brasil acompanha o caso.<sup><a href="#fonte-1" aria-label="Fonte 1">1</a> <a href="#fonte-2" aria-label="Fonte 2">2</a> <a href="#fonte-3" aria-label="Fonte 3">3</a></sup></p>
-  <div id="lugar"></div>
+  <div id="lugar">
+<figure class="cidade">
+  <picture><source media="(max-width:760px)" srcset="assets/img/tribunal-celular.webp" width="618" height="618"><img src="assets/img/tribunal.webp" width="934" height="420" alt="Fachada do Complexo de Tribunais de Kuala Lumpur, com cúpula e colunas, sob um céu nublado" loading="lazy"></picture>
+  <figcaption>
+    <div><b class="ponto verde">São José do Rio Preto</b><time data-fuso="America/Sao_Paulo" hidden><span data-hora></span> <i data-seg></i> <small data-dia></small></time></div>
+    <div><b class="ponto vinho">Kuala Lumpur</b><time data-fuso="Asia/Kuala_Lumpur" hidden><span data-hora></span> <i data-seg></i> <small data-dia></small></time></div>
+  </figcaption>
+</figure>
+</div>
 </section>
 
 <section id="atualizacoes" hidden><h2>Atualizações</h2><dl class="linhas"></dl></section>
@@ -119,17 +124,25 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
 <section id="custos">
   <h2>Custos</h2>
   <table><caption>Para onde vai a ajuda</caption><tbody>
-    <tr><th scope="row">Advogado na Malásia</th><td>R$ 22 mil <small>referência, a confirmar</small></td></tr>
-    <tr><th scope="row">Intérprete e traduções</th><td><small>a confirmar</small></td></tr>
-    <tr><th scope="row">Viagem de um familiar</th><td><small>a confirmar</small></td></tr>
-    <tr><th scope="row">Volta ao Brasil</th><td><small>a confirmar</small></td></tr>
+    <tr><th scope="row">Advogado na Malásia <small>valor citado em reportagens</small></th><td>R$ 22 mil</td></tr>
+    <tr><th scope="row">Intérprete e traduções <small>5 diárias e 25 páginas</small></th><td>R$ 15 mil</td></tr>
+    <tr><th scope="row">Viagem de um familiar <small>passagem e 14 dias em Kuala Lumpur</small></th><td>R$ 17 mil</td></tr>
+    <tr><th scope="row">Volta ao Brasil <small>passagem de Matheus, bagagem e documentos</small></th><td>R$ 6 mil</td></tr>
   </tbody><tfoot><tr><th scope="row">Meta</th><td data-meta>R$ 60 mil</td></tr></tfoot></table>
-  <p>Cada orçamento será publicado aqui quando a família o confirmar. Os R$ 22 mil são só uma referência. Segundo duas reportagens, um advogado local cobrou esse valor por brasileiro.<sup><a href="#fonte-1" aria-label="Fonte 1">1</a> <a href="#fonte-2" aria-label="Fonte 2">2</a></sup> Segundo a terceira, a mesma quantia foi pedida apenas para viabilizar um telefonema, em meio a abordagens de supostos advogados e intermediários.<sup><a href="#fonte-3" aria-label="Fonte 3">3</a></sup> Nada será pago antes de se confirmar quem cobra e pelo quê.</p>
+  <p>São estimativas nossas, não orçamentos. Usamos preços pesquisados em dezembro de 2026 e a cotação de R$ 1,36 por ringgit, a moeda da Malásia. Quando a família receber os orçamentos, eles entram no lugar destes valores.</p>
   <div class="contas" id="contas" hidden><h3>Contas da campanha</h3><table><caption id="contas-data"></caption><tbody></tbody></table></div>
+  <h3 class="sub">Como chegamos a cada valor</h3>
+  <dl class="linhas">
+    <div><dt>Advogado</dt><dd>Segundo duas reportagens, um advogado local cobrou R$ 22 mil por brasileiro.<sup><a href="#fonte-1" aria-label="Fonte 1">1</a> <a href="#fonte-2" aria-label="Fonte 2">2</a></sup> Segundo a terceira, a mesma quantia foi pedida apenas para viabilizar um telefonema, em meio a abordagens de supostos advogados e intermediários.<sup><a href="#fonte-3" aria-label="Fonte 3">3</a></sup> Nada será pago antes de se confirmar quem cobra e pelo quê.</dd></div>
+    <div><dt>Intérprete e traduções</dt><dd>Cinco diárias de intérprete, a cerca de R$ 1.900 cada, e 25 páginas traduzidas, a cerca de R$ 200 cada.</dd></div>
+    <div><dt>Viagem de um familiar</dt><dd>Passagem de ida e volta, cerca de R$ 10,5 mil. Hospedagem, comida e transporte por 14 dias, cerca de R$ 435 por dia.</dd></div>
+    <div><dt>Volta ao Brasil</dt><dd>Passagem só de ida, cerca de R$ 5 mil, e R$ 1 mil para bagagem e documentos.</dd></div>
+  </dl>
+  <p class="sob soma">Na tabela, os valores estão arredondados para cima.</p>
   <h3 class="sub">Como o dinheiro será usado</h3>
   <p class="sob" data-fechado>Regras propostas. Passam a valer quando a família as aprovar.</p>
   <dl class="linhas">
-    <div><dt>Direto para a família</dt><dd>O dinheiro cai na conta de um familiar. Nenhum valor passa por nós.</dd></div>
+    <div><dt>Direto para a família</dt><dd>O dinheiro vai para um familiar. Nenhum valor passa por nós.</dd></div>
     <div><dt>Advogado identificado</dt><dd>Só recebe quem tem registro verificado na Malásia, mediante contrato e recibo.</dd></div>
     <div><dt>Prestação de contas</dt><dd>Publicaremos aqui o total e cada gasto, sem expor dados pessoais.</dd></div>
     <div><dt>Se sobrar dinheiro</dt><dd>Informaremos aqui o que a família decidir.</dd></div>
@@ -139,7 +152,7 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
 <section id="duvidas">
   <h2>Dúvidas</h2>
   <div class="lista">
-  <details open><summary><h3>Já posso doar?</h3></summary><div><p data-fechado>Ainda não. As doações só abrem com a autorização da família de Matheus. Desconfie de qualquer chave Pix que circule em nome desta página antes disso.</p><div data-aberto hidden><p data-via="pix" hidden>Sim. Digite o valor, e a página gera um código Pix para a conta da mãe de Matheus. Confira o nome dela antes de confirmar. Desconfie de chaves Pix enviadas por outros meios.</p><p data-via="link">Sim, pelo botão “Doar agora”. Ele leva à vaquinha em nome da família. Desconfie de chaves Pix enviadas por outros meios.</p></div></div></details>
+  <details open><summary><h3>Já posso doar?</h3></summary><div><p data-fechado>Ainda não. As doações só abrem com a autorização da família de Matheus. Desconfie de qualquer chave Pix que circule em nome desta página antes disso.</p><p data-aberto hidden>Sim. Digite o valor, e a página gera o QR Code e o código Pix para a conta da mãe de Matheus. Confira o nome dela antes de confirmar. Desconfie de chaves Pix enviadas por outros meios.</p></div></details>
   <details><summary><h3>Esta página toma partido?</h3></summary><div><p>Sim, o de Matheus. Ele foi vítima de tráfico de pessoas e precisa de um advogado para mostrar isso à Justiça da Malásia.</p></div></details>
   <details><summary><h3>A doação garante a libertação?</h3></summary><div><p>Não. O dinheiro paga a defesa, não o resultado. A decisão cabe à Justiça da Malásia.</p></div></details>
   <details><summary><h3>E se a defesa gratuita der certo?</h3></summary><div><p>Um agente consular tenta conseguir apoio jurídico por meio de uma organização não governamental.<sup><a href="#fonte-3" aria-label="Fonte 3">3</a></sup> Se der certo, informaremos aqui o que muda no uso do dinheiro.</p></div></details>
@@ -166,22 +179,9 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
     <li id="fonte-12"><a href="https://www.planalto.gov.br/ccivil_03/decreto/D61078.htm">Convenção de Viena sobre Relações Consulares</a>, art. 36</li>
   </ol></details>
   <p>Foto: <a href="https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Courts_Complex_in_April_2020_01.jpg">Complexo de Tribunais de Kuala Lumpur</a>, de Renek78, no Wikimedia Commons. Recortada, escurecida e tingida de azul, sob licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
-  <div class="base"><span>Informações de 23 de dezembro de 2026</span></div>
+  <div class="base"><span>Informações de 24 de dezembro de 2026</span></div>
 </footer>
 
-<dialog id="janela" aria-labelledby="janela-valor">
-  <form method="dialog"><button aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
-  <div class="janela-qr"></div>
-  <div class="janela-texto">
-    <p>Pix para a defesa de Matheus</p>
-    <h2 id="janela-valor"></h2>
-    <button class="botao" type="button" id="copiar">Copiar código Pix</button>
-    <p class="codigo" hidden></p>
-    <p>No app do seu banco, escolha <b>Pix Copia e Cola</b> e cole o código. Se preferir, leia o QR Code com o app.</p>
-    <p class="confira">Antes de confirmar, confira o nome: <b id="titular"></b></p>
-    <p><small>O total do site sobe depois que conferimos o depósito no extrato.</small></p>
-  </div>
-</dialog>
 <script src="assets/js/dados.js"></script>
 <script src="assets/js/main.js"></script>
 </body>

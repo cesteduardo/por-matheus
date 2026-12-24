@@ -6,32 +6,22 @@ Página da campanha para ajudar a família de Matheus Nunes Barbosa a pagar a de
 
 ## Como editar
 
-- Durante a campanha, só `assets/js/dados.js` precisa mudar: conta do Pix, link da vaquinha, meta, fotos, atualizações e contas. Cada campo traz um exemplo.
-- Com `conta.chave` e `link` vazios, a página fica fechada. Com um dos dois preenchido, as doações abrem.
+- Durante a campanha, só `assets/js/dados.js` precisa mudar: conta do Pix, meta, fotos, atualizações e contas. Cada campo traz um exemplo.
+- Com `conta.chave` vazia, a página fica fechada. Com ela preenchida, as doações abrem.
 - Os textos estão em `index.html`. O visual está em `assets/css/style.css`.
 
 Site estático, sem etapa de montagem: basta abrir `index.html`.
 
-## Pix direto
+## Pix
 
-Quem doa digita o valor, e a página gera o código Pix e o QR Code para a conta da família. Tudo acontece no aparelho da pessoa: nenhum dado passa pelo site.
+Quem doa digita o valor, e a página gera o QR Code e o código Pix para a conta da família. Tudo acontece no aparelho da pessoa: nenhum dado passa pelo site.
 
 1. Em `assets/js/dados.js`, preencher `conta` com a chave **aleatória**, o nome completo da titular e o banco. Celular, CPF e e-mail são recusados, porque ficariam legíveis no código e neste repositório, que é público.
 2. Fazer um Pix de R$ 1 e conferir o nome que aparece no banco.
 
-A página não sabe quem pagou, só quem gerou o código. Por isso a barra sobe à mão: some os depósitos do extrato e atualize `arrecadado`, `apoiadores` e `atualizado`. No extrato, os códigos gerados aqui podem aparecer com o identificador `PORMATHEUS`, se o banco o mostrar.
+## Barra das doações
 
-## Placar ao vivo da Vakinha
-
-A página mostra o total, a barra e os apoiadores. Sem o placar ligado, valem os números digitados em `dados.js`.
-
-Para ligar, com a vaquinha já criada na Vakinha e o repositório público:
-
-1. Em `assets/js/dados.js`, preencher `link` com o endereço da vaquinha e `placar` com `https://raw.githubusercontent.com/cesteduardo/por-matheus/placar/doacoes.json`.
-2. Em `.github/workflows/placar.yml`, tirar o `#` das duas linhas de `schedule`.
-3. Na aba Actions, rodar "Placar das doações" uma vez.
-
-O GitHub lê a página pública da vaquinha mais ou menos a cada 5 minutos, e o site busca o resultado a cada minuto. Entre a doação e a barra, conte de 5 a 15 minutos. A página sempre diz há quanto tempo o total foi lido.
+A página não sabe quem pagou, só quem gerou o código. Por isso a barra é atualizada à mão: some os depósitos do extrato e mude `arrecadado`, `apoiadores` e `atualizado` em `dados.js`. No extrato, os Pix feitos por aqui podem aparecer com o identificador `PORMATHEUS`, se o banco o mostrar.
 
 ## Antes de divulgar
 

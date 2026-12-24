@@ -110,7 +110,7 @@ h1 > span{font-weight:300;color:var(--tinta-3)}
 .barra{height:12px;margin-top:20px;border-radius:9px;background:var(--fio);box-shadow:inset 0 0 0 1px rgb(86 106 138/.22);overflow:hidden}
 .barra i{display:block;width:0;height:100%;border-radius:9px;background:var(--ocre);transition:width .9s cubic-bezier(.22,.8,.24,1)}
 .placar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin-top:10px;font-feature-settings:"tnum"}
-#ao-vivo,#extrato{margin-top:4px;font-size:14px;color:var(--tinta-3)}
+#extrato{margin-top:4px;font-size:14px;color:var(--tinta-3)}
 .valor b{font-feature-settings:"tnum";display:block;margin:2px 0 8px;font-size:46px;line-height:1.05;letter-spacing:-.055em}
 .fatos{margin:20px 0;border-block:1px solid var(--fio)}
 .fatos div{display:flex;justify-content:space-between;gap:16px;padding:12px 0}
@@ -120,6 +120,7 @@ h1 > span{font-weight:300;color:var(--tinta-3)}
 .fatos dd span{display:block;font-weight:500;color:var(--vinho)}
 .espera{margin-bottom:16px}
 .espera b{display:block}
+.doar{padding-bottom:24px;margin-bottom:22px;border-bottom:1px solid var(--fio)}
 .doar label{display:block;font-weight:600;color:var(--tinta)}
 .campo{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 18px;border-radius:18px;background:var(--branco);box-shadow:inset 0 0 0 1px var(--tinta-3);color:var(--tinta);font-size:24px;font-weight:600;letter-spacing:-.03em}
 .campo:focus-within{box-shadow:inset 0 0 0 2px var(--tinta)}
@@ -133,32 +134,29 @@ h1 > span{font-weight:300;color:var(--tinta-3)}
 .valores [aria-pressed=true]{background:var(--azul-leve);box-shadow:inset 0 0 0 2px var(--tinta)}
 .erro{margin-top:8px;color:var(--vinho);font-weight:500}
 .erro:empty{display:none}
-.doar .botao,#copiar{width:100%;margin-top:12px;background:var(--ocre);color:#12284a}
-.doar .botao:hover,#copiar:hover{filter:brightness(1.06)}
-/* janela com o código Pix */
-#janela{width:min(100% - 24px,720px);max-height:calc(100dvh - 24px);margin:auto;padding:30px;border:0;border-radius:var(--raio);background:var(--fundo);color:var(--tinta-2);box-shadow:var(--contorno),0 30px 80px -20px rgb(11 37 80/.5);overscroll-behavior:contain;font-size:15px;line-height:1.5}
-#janela[open]{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:30px;align-items:center;animation:desce .24s cubic-bezier(.2,.8,.3,1)}
-#janela::backdrop{background:rgb(11 19 34/.55)}
-#janela form{position:absolute;right:14px;top:14px}
-#janela form button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--tinta)}
-#janela form svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.janela-qr{padding:22px;border-radius:26px;background:#fff;box-shadow:inset 0 0 0 1px #dbe4f1}
-.janela-qr svg{display:block;width:100%;fill:#12284a}
-.janela-texto h2{margin:2px 0 4px;font-size:42px;font-weight:600;letter-spacing:-.05em;font-feature-settings:"tnum"}
-.janela-texto p{margin-top:12px}
-.janela-texto p:first-child{margin:0;padding-right:40px}
-.codigo{padding:12px;border-radius:12px;background:var(--leve);font-size:13px;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
-.confira{padding:12px 14px;border-radius:16px;background:var(--verde-leve)}
-.pix{margin-top:16px}
-.pix b{display:block;overflow-wrap:anywhere}
-.pix button{min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+.doar .botao{width:100%;margin-top:12px;background:var(--ocre);color:#12284a}
+.doar .botao:hover{filter:brightness(1.06)}
+.qr{width:212px;max-width:100%;margin:16px auto 0;padding:16px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px #dbe4f1}
+.qr svg{display:block;width:100%;fill:#12284a}
+.nota{margin-top:8px;text-align:center;font-size:14px;color:var(--tinta-3)}
+.codigo{margin-top:12px;padding:12px;border-radius:12px;background:var(--branco);font-size:13px;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.confira{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--verde-leve)}
 .quem{margin-top:18px;font-size:14px;color:var(--tinta-3)}
 
 /* foto e horas */
 .corpo{grid-area:corpo}
 figure{position:relative;overflow:hidden;border-radius:var(--raio)}
-.cidade,.retrato{margin-top:clamp(32px,4vw,52px);aspect-ratio:20/9}
-.cidade img,.retrato img{height:100%;object-fit:cover;object-position:42% 50%}
+.cidade{margin-top:clamp(32px,4vw,52px);aspect-ratio:20/9}
+/* abertura: a foto dele ao lado de quem ele é */
+.dele:has(figure){display:grid;grid-template-columns:clamp(200px,38%,300px) minmax(0,1fr);gap:clamp(22px,2.6vw,36px);align-items:center;margin-top:clamp(26px,2.8vw,38px)}
+.dele:has(figure) .resumo{margin:0}
+.retrato{aspect-ratio:4/5}
+.vaga{display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;border:2px dashed var(--tinta-3);background:var(--leve);text-align:center;font-size:15px;line-height:1.4;color:var(--tinta-2)}
+.vaga svg{width:52px;fill:none;stroke:var(--tinta-3);stroke-width:1.3;stroke-linecap:round}
+.vaga p{max-width:11em;text-wrap:balance}
+.vaga--qr{width:212px;aspect-ratio:1;margin:0 auto 24px;border-radius:24px;background:var(--branco)}
+.cidade img,.retrato img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.retrato img{object-position:50% 30%}
 .cidade figcaption,.retrato figcaption{position:absolute;left:12px;bottom:12px;padding:12px 20px 13px;border-radius:22px;background:rgb(255 255 255/.76);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);color:#12284a;font-size:14px;line-height:1.4}
 picture{display:contents}
 .cidade figcaption{left:auto;right:12px;display:flex;gap:16px 30px}  /* à direita, para deixar a fachada livre */
@@ -211,6 +209,7 @@ table+p{margin-top:28px}
 .sub,.contas{margin-top:44px}
 .sub{font-size:22px}
 section > .sob{margin-top:4px;font-size:15px;color:var(--tinta-3)}
+section > .soma{margin-top:18px}
 .linhas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px;margin-top:22px;font-size:16px}
 #atualizacoes .linhas{grid-template-columns:minmax(0,1fr)}
 
@@ -254,6 +253,8 @@ footer > p{margin-top:22px}
   .menu:not([open]) div{opacity:0;translate:0 -8px;transition:opacity .18s,translate .18s}
   .menu::details-content{transition:content-visibility .18s allow-discrete}
   .cidade,.retrato{aspect-ratio:1/1}
+  .dele:has(figure){grid-template-columns:minmax(0,1fr);gap:22px}
+  .retrato.vaga{aspect-ratio:4/3}
   .cidade img{object-position:44% 50%}
   .cidade figcaption{left:12px;justify-content:space-between;padding-inline:18px}
   .cidade b{font-size:13.5px}
@@ -269,11 +270,12 @@ footer > p{margin-top:22px}
   .linhas{grid-template-columns:minmax(0,1fr);gap:18px}
   .fontes ol{columns:1}
 }
-@media (max-width:640px){#janela[open]{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 20px}.janela-qr{order:1;width:min(100%,230px);margin:auto;padding:16px}}
-@media (max-width:389px){.ilha{gap:4px}.marca{font-size:17px}.largo{display:none}.curto{display:inline}}
+/* o cartão é mais alto que telas baixas: ali ele rola junto com a página */
+@media (max-height:1120px){.apoio{position:static}}
+@media (max-width:389px){.valores button{padding:0;font-size:14px}.ilha{gap:4px}.marca{font-size:17px}.largo{display:none}.curto{display:inline}}
 @media (max-width:389px){.cidade b{font-size:12.5px;white-space:nowrap}.cidade figcaption{gap:12px;padding-inline:14px}.cidade .ponto::before{margin-right:6px}}
 @media (max-width:349px){.cidade .ponto::before{display:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ilha{background:var(--fundo)!important}figcaption{background:#fff!important}}
 @media (prefers-reduced-transparency:reduce){.ilha{background:var(--fundo)!important}.cidade figcaption{background:#fff}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cidade time i{display:none}.barra i,.luz span::before,.menu path,.menu:not([open]) div{transition:none}.menu[open] div,.menu[open] div a,#janela[open]{animation:none}.menu::details-content{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cidade time i{display:none}.barra i,.luz span::before,.menu path,.menu:not([open]) div{transition:none}.menu[open] div,.menu[open] div a{animation:none}.menu::details-content{transition:none}}
 @media print{.ilha,.cidade,.botao{display:none!important}.pagina{display:block}.familia{color:#000}}
