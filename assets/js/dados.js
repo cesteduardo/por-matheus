@@ -16,7 +16,7 @@ window.CAMPANHA = {
   fotos: [
     { arquivo: "assets/img/matheus-casal.webp", descricao: "Matheus e a namorada de costas, de mãos dadas, em uma calçada com árvores e lanternas coloridas", legenda: "Matheus e a namorada" },
     { arquivo: "assets/img/matheus-crianca.webp", descricao: "Porta-retrato com uma foto de Matheus criança, de cartola, paletó e gravata, segurando uma bengala", legenda: "Matheus criança, em foto na casa da avó" },
-    { arquivo: "assets/img/acai.webp", descricao: "Matheus, no centro, com um leve sorriso, toma açaí em casa com dois amigos", legenda: "Nunes comendo açaí com os amigos no final de semana" },
+    { arquivo: "assets/img/acai-pote.webp", descricao: "Matheus, com um leve sorriso, ao lado de um amigo com um pote grande de açaí; à frente, outro pote com colher roxa", legenda: "Nunes comendo açaí com os amigos no final de semana" },
     { arquivo: "assets/img/quadra.webp", descricao: "Matheus, ao fundo, sorri ao lado de três amigos na beira de uma quadra, à noite", legenda: "Matheus, ao fundo, com amigos" }
   ],
 
