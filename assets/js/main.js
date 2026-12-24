@@ -129,14 +129,14 @@
     $('#titular').textContent = conta.nome;
     $('#titular').after(`${conta.parentesco ? `, ${conta.parentesco}` : ''}${conta.banco ? ` (${conta.banco})` : ''}.`);
     $('#extrato').hidden = false;
-    $('#extrato').textContent = c.atualizado ? `Total conferido no extrato em ${c.atualizado}.` : 'Atualizamos o total conforme conferimos o extrato.';
+    $('#extrato').textContent = c.atualizado ? `Total conferido no extrato em ${c.atualizado}.` : 'Atualizamos o total pelo extrato.';
 
     const desenhar = () => {
       if (!window.QR) return;
       const { data, size } = window.QR.encode(codigo.textContent, { ecc: 'M', border: 0 });
       const d = data.map((l, y) => l.map((p, x) => p ? `M${x} ${y}h1v1h-1z` : '').join('')).join('');
       qr.innerHTML = `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="QR Code do Pix" shape-rendering="crispEdges"><path d="${d}"/></svg>`;
-      qr.hidden = nota.hidden = false;
+      qr.hidden = false;
     };
     const problema = () => {
       const v = lerValor(campo.value);
@@ -161,7 +161,6 @@
       desenhar();
     };
     atualizar();
-    nota.hidden = true;
     // o desenho só é baixado com as doações abertas; se falhar, o código para copiar continua valendo
     if (window.QR) desenhar();
     else document.head.append(Object.assign(document.createElement('script'), { src: 'assets/js/qr.js', onload: desenhar }));
@@ -193,6 +192,7 @@
     barra.setAttribute('aria-valuenow', Math.min(100, Math.floor(pct)));
     barra.setAttribute('aria-valuetext', `${inteiro(total)} de ${metaTexto}`);
     // antes da primeira doação, o número grande é a meta; depois, o total arrecadado
+    $('#valor-nota').hidden = !(total > 0);
     if (total > 0) {
       $('#valor-nome').textContent = 'Arrecadado';
       $('#valor').textContent = inteiro(total);
@@ -236,6 +236,20 @@
     mostrar(Number(c.arrecadado) || 0, c.apoiadores);
     abrirPix();
   }
+
+  // ---------- cartão: acompanha a rolagem; mais alto que a tela, desliza o que faltar, sem esconder o QR Code sob o menu ----------
+  const cartao = $('.apoio');
+  let topo = 92, antes = scrollY;
+  const acompanhar = () => {
+    const qr = $(chave ? '.qr' : '.vaga--qr', cartao);
+    const fim = Math.min(92, Math.max(innerHeight - cartao.offsetHeight - 16, 86 - qr.offsetTop));
+    topo = Math.min(92, Math.max(fim, topo - (scrollY - antes)));
+    antes = scrollY;
+    cartao.style.top = `${topo}px`;
+  };
+  addEventListener('scroll', acompanhar, { passive: true });
+  addEventListener('resize', acompanhar);
+  new ResizeObserver(acompanhar).observe(cartao);
 
   // ---------- ilha: marca a seção que está sendo lida ----------
   const itens = $$('nav a');

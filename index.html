@@ -47,35 +47,33 @@ if(t?t==='escuro':matchMedia('(prefers-color-scheme:dark)').matches)document.doc
 </section>
 
 <aside class="lado" id="ajudar" aria-label="Meta e doação"><div class="apoio">
-  <div class="vaga vaga--qr" data-fechado><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM20 14v2.5M17.5 20H20M14 20v-.01"/></svg><p>Espaço para o QR Code do Pix</p></div>
+  <div class="vaga vaga--qr" data-fechado><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM20 14v2.5M17.5 20H20M14 20v-.01"/></svg><p><b>Doações ainda fechadas</b> O QR Code do Pix entra aqui.</p></div>
   <form class="doar" id="doar" data-aberto novalidate hidden>
     <label for="quanto">Quanto você quer doar?</label>
     <div class="campo"><span aria-hidden="true">R$</span><input id="quanto" inputmode="decimal" autocomplete="off" placeholder="0,00" maxlength="12" aria-describedby="erro"></div>
     <div class="valores" role="group" aria-label="Valores sugeridos"><button type="button" value="15">R$ 15</button><button type="button" value="30">R$ 30</button><button type="button" value="50">R$ 50</button><button type="button" value="100">R$ 100</button></div>
     <p class="erro" id="erro" role="alert"></p>
     <div class="qr" hidden></div>
-    <p class="nota" id="nota" role="status"></p>
+    <p class="so-leitor" id="nota" role="status"></p>
     <button class="botao" type="submit">Copiar código Pix</button>
     <p class="codigo" hidden></p>
-    <p class="confira">No app do banco, leia o QR Code ou cole o código em Pix Copia e Cola. Antes de confirmar, confira o nome: <b id="titular"></b></p>
+    <p class="confira">Leia com o app do banco ou cole o código em Pix Copia e Cola. Confira o nome: <b id="titular"></b></p>
   </form>
-  <p class="valor"><span id="valor-nome">Meta da campanha</span> <b id="valor" data-meta>R$ 60 mil</b> <span id="valor-nota">para a defesa, a viagem de um familiar e a volta ao Brasil</span></p>
+  <p class="valor"><span id="valor-nome">Meta da campanha</span> <b id="valor" data-meta>R$ 60 mil</b> <span id="valor-nota">para a defesa, a viagem e a volta ao Brasil</span></p>
   <div class="barra" id="barra" role="progressbar" aria-label="Arrecadação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="R$ 0 de R$ 60 mil"><i></i></div>
   <p class="placar"><b id="placar-pct">R$ 0 arrecadados</b> <span id="placar-resto">0%</span></p>
   <p id="extrato" hidden></p>
   <dl class="fatos">
-    <div><dt>Preso desde</dt><dd>4 de dezembro</dd></div>
-    <div><dt>Audiência prevista</dt><dd>21 de janeiro <span id="contagem">de 2027</span></dd></div>
+    <div data-fechado><dt>Preso desde</dt><dd>4 de dezembro</dd></div>
+    <div data-fechado><dt>Audiência prevista</dt><dd>21 de janeiro <span id="contagem">de 2027</span></dd></div>
     <div id="apoiadores" hidden><dt>Apoiadores</dt><dd></dd></div>
   </dl>
   <div data-fechado>
-    <p class="espera"><b>As doações ainda não estão abertas.</b> Elas começam quando a família de Matheus autorizar.</p>
     <a class="botao" href="#caso">Entender o caso</a>
   </div>
   <div data-aberto hidden>
     <a class="botao botao--claro" href="#ajudar" data-zap rel="noopener">Enviar pelo WhatsApp</a>
   </div>
-  <p class="quem">Em benefício de Matheus Nunes Barbosa. Página feita por amigos dele.</p>
 </div></aside>
 
 <div class="corpo">
