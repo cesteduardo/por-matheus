@@ -58,12 +58,22 @@
   const meta = Number(c.meta) || 0;
   if (meta) $$('[data-meta]').forEach(x => { x.textContent = meta % 1000 ? real(meta) : `R$\u00a0${(meta / 1000).toLocaleString('pt-BR')} mil`; });
 
-  // ---------- doações: abrem só com uma chave Pix aleatória e o nome de quem recebe em dados.js ----------
+  // ---------- doações: abrem com o nome de quem recebe e uma chave Pix, aleatória ou celular codificado, em dados.js ----------
   const conta = c.conta || {};
-  const chave = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(conta.chave || '') && conta.nome ? conta.chave.toLowerCase() : '';
-  if (conta.chave && !chave) console.warn('Doações fechadas: a chave Pix precisa ser aleatória, e o nome, preenchido.');
+  const aleatoria = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(conta.chave || '') ? conta.chave.toLowerCase() : '';
+  const celular = (() => { try { return atob(conta.celular || '').match(/^\+55\d{11}$/)?.[0] || ''; } catch { return ''; } })();
+  const chave = conta.nome ? aleatoria || celular : '';
+  if (conta.chave && !aleatoria) console.warn('A chave Pix em "chave" precisa ser aleatória.');
 
-  // ---------- retrato: ocupa o espaço da abertura; sem foto, o espaço some quando as doações abrem ----------
+  // ---------- a página nasce aberta; sem chave, fecha ----------
+  if (!chave) {
+    delete raiz.dataset.doacoes;
+    $$('[data-aberto]').forEach(x => { x.hidden = true; });
+    $$('[data-fechado], #valor-nota').forEach(x => { x.hidden = false; });
+    $('#extrato').hidden = true;
+  }
+
+  // ---------- retrato: a foto dele entra na abertura; sem ela, o espaço só aparece com as doações fechadas ----------
   const vaga = $('#retrato');
   if (c.retrato && c.retrato.arquivo) {
     const img = el('img', '', { src: c.retrato.arquivo, alt: c.retrato.descricao || 'Retrato de Matheus' });
@@ -71,10 +81,9 @@
     vaga.classList.remove('vaga');
     vaga.replaceChildren(img);
     if (c.retrato.legenda) vaga.append(el('figcaption', c.retrato.legenda));
-  } else if (chave) {
-    vaga.remove();
-    $('.corpo').prepend($('.cidade'));
-  }
+    vaga.hidden = false;
+  } else vaga.hidden = !!chave;
+  if (!vaga.hidden) $('#lugar').append($('.cidade'));
 
   // ---------- fotos da família ----------
   const fotos = (c.fotos || []).filter(f => f.arquivo);
@@ -128,15 +137,13 @@
 
     $('#titular').textContent = conta.nome;
     $('#titular').after(`${conta.parentesco ? `, ${conta.parentesco}` : ''}${conta.banco ? ` (${conta.banco})` : ''}.`);
-    $('#extrato').hidden = false;
-    $('#extrato').textContent = c.atualizado ? `Total conferido no extrato em ${c.atualizado}.` : 'Atualizamos o total pelo extrato.';
+    if (c.atualizado) $('#extrato').textContent = `Total conferido no extrato em ${c.atualizado}.`;
 
     const desenhar = () => {
       if (!window.QR) return;
       const { data, size } = window.QR.encode(codigo.textContent, { ecc: 'M', border: 0 });
       const d = data.map((l, y) => l.map((p, x) => p ? `M${x} ${y}h1v1h-1z` : '').join('')).join('');
       qr.innerHTML = `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="QR Code do Pix" shape-rendering="crispEdges"><path d="${d}"/></svg>`;
-      qr.hidden = false;
     };
     const problema = () => {
       const v = lerValor(campo.value);
@@ -163,7 +170,7 @@
     atualizar();
     // o desenho só é baixado com as doações abertas; se falhar, o código para copiar continua valendo
     if (window.QR) desenhar();
-    else document.head.append(Object.assign(document.createElement('script'), { src: 'assets/js/qr.js', onload: desenhar }));
+    else document.head.append(Object.assign(document.createElement('script'), { src: 'assets/js/qr.js', onload: desenhar, onerror: () => { qr.hidden = true; } }));
 
     campo.addEventListener('input', atualizar);
     campo.addEventListener('change', avisar);
@@ -227,9 +234,6 @@
 
   // ---------- modo aberto ----------
   if (chave) {
-    raiz.dataset.doacoes = 'abertas';
-    $$('[data-aberto]').forEach(x => { x.hidden = false; });
-    $$('[data-fechado]').forEach(x => { x.hidden = true; });
     const texto = `Matheus Nunes Barbosa, de Rio Preto, foi vítima de tráfico de pessoas e está preso na Malásia. Ele precisa de um advogado. A meta da campanha é ${metaTexto}. Entenda o caso e veja como ajudar: ${location.href.split('#')[0]}`;
     $$('[data-zap]').forEach(a => { a.href = `https://wa.me/?text=${encodeURIComponent(texto)}`; });
 

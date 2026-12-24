@@ -1,10 +1,11 @@
 /* ÚNICO ARQUIVO A EDITAR DURANTE A CAMPANHA.
-   Enquanto "conta.chave" estiver vazia, a página permanece fechada para doações. */
+   Para fechar as doações, esvazie "chave" e "celular". */
 window.CAMPANHA = {
-  // Conta que recebe o Pix. A pessoa digita o valor, e a página gera o QR Code e o código. Só preencha com a autorização de quem recebe.
-  // A chave precisa ser ALEATÓRIA. Celular, CPF e e-mail são recusados, porque ficariam legíveis no código e neste arquivo, que é público.
-  // Exemplo: { chave: "123e4567-e89b-12d3-a456-426614174000", nome: "Nome Completo da Titular", parentesco: "mãe de Matheus", banco: "Nome do Banco" }
-  conta: { chave: "", nome: "", parentesco: "mãe de Matheus", banco: "" },
+  // Conta que recebe o Pix. A pessoa digita o valor, e a página gera o QR Code e o código.
+  // "chave" é a chave aleatória, a mais discreta. Quando existir, preencha-a: ela passa na frente do celular.
+  // Exemplo: chave: "123e4567-e89b-12d3-a456-426614174000"
+  // "celular" está codificado para não ficar em texto puro, mas quem lê o QR Code vê o número.
+  conta: { chave: "", celular: "KzU1MTc5OTc1ODQxNTQ=", nome: "Deborah Nunes Barbosa", parentesco: "mãe de Matheus", banco: "Santander" },
 
   // Meta da campanha, em reais.
   meta: 60000,

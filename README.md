@@ -2,12 +2,12 @@
 
 Página da campanha para ajudar a família de Matheus Nunes Barbosa a pagar a defesa dele na Malásia.
 
-**Rascunho.** As doações estão fechadas até a família autorizar. Não envie dinheiro a ninguém em nome desta página.
+As doações estão abertas, por Pix, na conta da mãe de Matheus. A página ainda não aparece no Google.
 
 ## Como editar
 
 - Durante a campanha, só `assets/js/dados.js` precisa mudar: conta do Pix, meta, fotos, atualizações e contas. Cada campo traz um exemplo.
-- Com `conta.chave` vazia, a página fica fechada. Com ela preenchida, as doações abrem.
+- As doações ficam abertas enquanto `conta` tiver `chave` ou `celular`. Para fechar, esvazie os dois.
 - Os textos estão em `index.html`. O visual está em `assets/css/style.css`.
 
 Site estático, sem etapa de montagem: basta abrir `index.html`.
@@ -16,8 +16,12 @@ Site estático, sem etapa de montagem: basta abrir `index.html`.
 
 Quem doa digita o valor, e a página gera o QR Code e o código Pix para a conta da família. Tudo acontece no aparelho da pessoa: nenhum dado passa pelo site.
 
-1. Em `assets/js/dados.js`, preencher `conta` com a chave **aleatória**, o nome completo da titular e o banco. Celular, CPF e e-mail são recusados, porque ficariam legíveis no código e neste repositório, que é público.
-2. Fazer um Pix de R$ 1 e conferir o nome que aparece no banco.
+Em `assets/js/dados.js`, `conta` aceita dois tipos de chave:
+
+- `chave`: a chave aleatória, criada no app do banco. Não revela nada sobre a titular. Quando existir, passa na frente do celular.
+- `celular`: o número com `+55`, codificado em base64. Não aparece em texto puro, mas quem lê o QR Code vê o número.
+
+Depois de mudar a chave, fazer um Pix de R$ 1 e conferir o nome que aparece no banco.
 
 ## Barra das doações
 
