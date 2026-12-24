@@ -80,6 +80,7 @@
     album.hidden = false;
     album.append(...fotos.map(f => {
       const fig = document.createElement('figure');
+      if (f.emPe) fig.className = 'em-pe';
       fig.append(el('img', '', { src: f.arquivo, alt: f.descricao || '', loading: 'lazy' }));
       if (f.legenda) fig.append(el('figcaption', f.legenda));
       return fig;
