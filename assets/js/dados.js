@@ -12,10 +12,11 @@ window.CAMPANHA = {
 
   // Outras fotos, de Matheus com a família e pessoas próximas. Coloque os arquivos em assets/img e descreva cada um.
   // Exemplo: { arquivo: "assets/img/familia-1.jpg", descricao: "Matheus e a mãe na varanda de casa", legenda: "Rio Preto, 2025" }
-  // Com três fotos, a primeira fica maior e na vertical. Com a lista vazia, a página não mostra espaço nenhum.
+  // Com três fotos, a última fica maior e na vertical. Com a lista vazia, a página não mostra espaço nenhum.
   fotos: [
     { arquivo: "assets/img/matheus-acai.webp", descricao: "Matheus, no centro, com um leve sorriso, toma açaí em casa com dois amigos", legenda: "Matheus, no centro, com amigos. À direita, um dos autores desta página" },
-    { arquivo: "assets/img/matheus-namorada.webp", descricao: "Matheus e a namorada de costas, de mãos dadas, em uma calçada com árvores e lanternas coloridas", legenda: "Matheus e a namorada" }
+    { arquivo: "assets/img/matheus-amigos.webp", descricao: "Matheus, ao fundo, sorri ao lado de três amigos na beira de uma quadra, à noite", legenda: "Matheus, ao fundo, com amigos" },
+    { arquivo: "assets/img/matheus-casal.webp", descricao: "Matheus e a namorada de costas, de mãos dadas, em uma calçada com árvores e lanternas coloridas", legenda: "Matheus e a namorada" }
   ],
 
   // Notícias do caso, da mais nova para a mais antiga. A seção só aparece quando houver alguma.
