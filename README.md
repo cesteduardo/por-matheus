@@ -2,7 +2,7 @@
 
 Página da campanha para ajudar a família de Matheus Nunes Barbosa a pagar a defesa dele na Malásia.
 
-As doações estão abertas, por Pix, na conta da mãe de Matheus. A página ainda não aparece no Google.
+As doações estão abertas, por Pix, na conta da irmã de Matheus. A página ainda não aparece no Google.
 
 ## Como editar
 

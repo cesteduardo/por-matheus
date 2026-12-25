@@ -336,21 +336,29 @@
   new ResizeObserver(acompanhar).observe(cartao);
 
   // ---------- ilha: marca a seção que está sendo lida ----------
-  const itens = $$('nav a');
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const a = itens.find(x => x.hash === `#${e.target.id}`);
-    if (a) e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-  }), { rootMargin: '-30% 0px -69% 0px' });
+  // Com a lista de fontes aberta e na tela, só "Notícias" fica marcado: ela fica no fim da página e não chega à linha das seções.
+  const itens = $$('nav a'), fontes = $('#fontes'), lidas = new Set();
+  let fontesNaTela = false;
+  const marcarMenu = () => {
+    const noticias = fontesNaTela && fontes.open;
+    itens.forEach(a => { const id = a.hash.slice(1); if (noticias ? id === 'fontes' : lidas.has(id)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? lidas.add(e.target.id) : lidas.delete(e.target.id)); marcarMenu(); }, { rootMargin: '-30% 0px -69% 0px' });
   $$('.corpo > section').forEach(s => io.observe(s));
+  new IntersectionObserver(es => { fontesNaTela = es.at(-1).isIntersecting; marcarMenu(); }, { rootMargin: '0px 0px -40% 0px' }).observe(fontes);
+  fontes.addEventListener('toggle', marcarMenu);
 
   // ---------- menu do celular ----------
   const menu = $('.menu');
   document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('.menu a')) menu.open = false; });
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
 
-  // ---------- fontes: o número no texto abre a lista e vai até o item ----------
-  const abrirFonte = hash => { if (/^#fonte-\d+$/.test(hash)) { $('#fontes').open = true; $(hash)?.scrollIntoView({ block: 'center' }); } };
-  document.addEventListener('click', e => { const a = e.target.closest('sup a'); if (a) requestAnimationFrame(() => abrirFonte(a.hash)); });
+  // ---------- fontes: o número no texto abre a lista e vai até o item; "Notícias", no menu, abre a lista inteira ----------
+  const abrirFonte = hash => {
+    if (hash === '#fontes') { $('#fontes').open = true; $('#fontes').scrollIntoView(); }
+    else if (/^#fonte-\d+$/.test(hash)) { $('#fontes').open = true; $(hash)?.scrollIntoView({ block: 'center' }); }
+  };
+  document.addEventListener('click', e => { const a = e.target.closest('sup a, a[href="#fontes"]'); if (a) requestAnimationFrame(() => abrirFonte(a.hash)); });
   abrirFonte(location.hash);
 
   // ---------- interruptor de luz, no topo ----------
