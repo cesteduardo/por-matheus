@@ -9,6 +9,7 @@ As doações estão abertas, por Pix, na conta da irmã de Matheus. A página ai
 - Durante a campanha, só `assets/js/dados.js` precisa mudar: conta do Pix, meta, fotos, atualizações e contas. Cada campo traz um exemplo.
 - As doações ficam abertas enquanto `conta` tiver `chave` ou `celular`. Para fechar, esvazie os dois.
 - Os textos estão em `index.html`. O visual está em `assets/css/style.css`.
+- Ao mudar `style.css` ou `main.js`, aumente o `?v=` deles no `index.html`. O GitHub Pages guarda os arquivos por 10 minutos, e sem isso quem já abriu a página pode receber o texto novo com o script velho.
 
 Site estático, sem etapa de montagem: basta abrir `index.html`.
 
