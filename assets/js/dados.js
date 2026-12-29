@@ -29,8 +29,8 @@ window.CAMPANHA = {
   // Exemplo: arrecadado: 8450, atualizado: "3 de janeiro de 2027",
   //          gastos: [["2 de janeiro", "Honorários, primeira parcela", 5000]]
   // Some os depósitos do extrato e atualize "arrecadado", "apoiadores" e "atualizado". A barra acompanha. Centavos com ponto: 153.98.
-  arrecadado: 851.66,
+  arrecadado: 1081.66,
   apoiadores: 0,
-  atualizado: "28 de dezembro",
+  atualizado: "29 de dezembro",
   gastos: []
 };
